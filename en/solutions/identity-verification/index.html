@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="en" class="landing module">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Biometric identity verification online | Goodveri</title>
+    <meta
+      name="description"
+      content="Online identity verification: selfie, liveness check and document match right in your application form. An EUDI-ready add-on to fully digital onboarding."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://goodveri.com/en/solutions/identity-verification/" />
+    <link rel="alternate" hreflang="cs" href="https://goodveri.com/cs/reseni/overeni-identity/" />
+    <link rel="alternate" hreflang="en" href="https://goodveri.com/en/solutions/identity-verification/" />
+    <link rel="alternate" hreflang="x-default" href="https://goodveri.com/cs/reseni/overeni-identity/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Goodveri" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
+    <meta property="og:title" content="Biometric identity verification online" />
+    <meta
+      property="og:description"
+      content="Online identity verification: selfie, liveness check and document match right in your application form. An EUDI-ready add-on to fully digital onboarding."
+    />
+    <meta property="og:url" content="https://goodveri.com/en/solutions/identity-verification/" />
+    <meta property="og:image" content="https://goodveri.com/assets/img/og/og-overeni-identity-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Verifying an applicant's identity with a document and a live selfie" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#0c0f0e" />
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../../../assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="../../../assets/img/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="../../../assets/css/style.css" />
+    <link rel="stylesheet" href="../../../assets/css/overeni-identity.css" />
+
+    <script src="../../../assets/js/main.js" defer></script>
+    <script src="../../../assets/js/reseni.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://goodveri.com/#organization",
+            "name": "Goodveri",
+            "legalName": "SokordiaTech s.r.o.",
+            "url": "https://goodveri.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://goodveri.com/assets/img/logo-goodveri.png",
+              "width": 1101,
+              "height": 171
+            },
+            "description": "Goodveri is fully digital customer onboarding for regulated companies. In a single process it runs KYC/AML checks on the applicant, assesses their creditworthiness and, where needed, adds identity verification and electronic contract signing. Everything runs in your web form and the data comes back through one API.",
+            "email": "hello@goodveri.com",
+            "identifier": "09264515",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Antonínská 564/18",
+              "addressLocality": "Brno",
+              "postalCode": "602 00",
+              "addressCountry": "CZ"
+            },
+            "areaServed": ["CZ", "SK", "MT", "HU", "RO"],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "email": "hello@goodveri.com",
+              "areaServed": ["CZ", "SK", "MT", "HU", "RO"],
+              "availableLanguage": ["cs", "en"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://goodveri.com/#website",
+            "name": "Goodveri",
+            "url": "https://goodveri.com/",
+            "inLanguage": ["cs", "en"],
+            "publisher": {
+              "@id": "https://goodveri.com/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://goodveri.com/en/solutions/identity-verification/#webpage",
+            "url": "https://goodveri.com/en/solutions/identity-verification/",
+            "name": "Biometric identity verification online | Goodveri",
+            "description": "Online identity verification: selfie, liveness check and document match right in your application form. An EUDI-ready add-on to fully digital onboarding.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://goodveri.com/#website"
+            },
+            "about": {
+              "@id": "https://goodveri.com/#organization"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://goodveri.com/assets/img/og/og-overeni-identity-en.png"
+            },
+            "breadcrumb": {
+              "@id": "https://goodveri.com/en/solutions/identity-verification/#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://goodveri.com/en/solutions/identity-verification/#service"
+            }
+          },
+          {
+            "@type": "Service",
+            "@id": "https://goodveri.com/en/solutions/identity-verification/#service",
+            "name": "Identyc",
+            "serviceType": "Identity verification",
+            "description": "Identyc is the Goodveri add-on module for biometric verification of a customer's identity online: a live selfie, a liveness check based on micro-expressions and micro-movements, and a face match against the document. It evaluates the result according to your rules, flags unclear cases for manual review and delivers JSON data through one API. You can use it on its own or together with Finspector. Identyc is EUDI-ready.",
+            "url": "https://goodveri.com/en/solutions/identity-verification/",
+            "provider": {
+              "@id": "https://goodveri.com/#organization"
+            },
+            "areaServed": ["CZ", "SK", "MT", "HU", "RO"]
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://goodveri.com/en/solutions/identity-verification/#faq",
+            "inLanguage": "en",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Who decides on the verification result?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We evaluate the verification result according to your internal rules. Clear cases pass or fail, and we flag unclear ones for manual review. Your operator resolves those in the interactive operator dashboard. Your system decides on the loan, not Goodveri."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does Identyc help detect fraud attempts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Identyc compares the face in the selfie with the photo on the document and checks liveness, which helps detect fraud attempts. It flags disputed cases for manual review."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does Identyc cost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The price depends mainly on the volume of verifications. Book a demo, and we'll walk through your process and prepare a quote based on your needs."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://goodveri.com/en/solutions/identity-verification/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://goodveri.com/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Identity verification",
+                "item": "https://goodveri.com/en/solutions/identity-verification/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="gv-skip" href="#main">Skip to content</a>
+    <div class="ccd2-bar" id="gv-ccd2" role="region" aria-label="CCD2 notice">
+      <div class="gv-c">
+        <span>Does CCD2 apply to you?</span><a href="../../blog/ccd2-creditworthiness-assessment-requirements/">How to prepare →</a
+        ><button type="button" aria-label="Close bar" id="gv-ccd2-x">×</button>
+      </div>
+    </div>
+    <header id="site-header">
+      <input type="checkbox" id="gv-nav-toggle" class="gv-toggle" aria-label="Open menu" />
+      <div class="gv-c gv-head">
+        <a class="gv-logo" href="../../"><img src="../../../assets/img/logo.svg" width="142" height="22" alt="Goodveri" /></a>
+        <nav class="gv-nav" aria-label="Main navigation">
+          <div class="gv-dd">
+            <button class="gv-dd-btn" type="button" id="gv-dd-btn" aria-expanded="false" aria-controls="gv-dd-menu" data-active="">
+              Solutions
+            </button>
+            <ul class="gv-dd-menu" id="gv-dd-menu">
+              <li><a href="../../solutions/creditworthiness-assessment/">Creditworthiness assessment</a></li>
+              <li><a href="../../solutions/identity-verification/" aria-current="page">Identity verification</a></li>
+              <li><a href="../../solutions/contract-signing/">Contract signing</a></li>
+            </ul>
+          </div>
+          <a href="../../case-studies/">Case studies</a>
+          <a href="../../blog/">Blog</a>
+          <a href="../../about/">About us</a>
+          <a href="../../contact/">Contact</a>
+        </nav>
+        <div class="gv-actions">
+          <div class="gv-lang" role="group" aria-label="Language">
+            <a href="../../../cs/reseni/overeni-identity/" hreflang="cs" lang="cs" data-lang="cs" aria-label="Česky">CZ</a
+            ><a
+              href="../../../en/solutions/identity-verification/"
+              hreflang="en"
+              lang="en"
+              data-lang="en"
+              aria-label="English"
+              aria-current="true"
+              >EN</a
+            >
+          </div>
+          <a class="gv-btn gv-pri gv-cta" href="../../contact/?zdroj=identyc">Book a demo</a>
+        </div>
+        <label class="gv-menu-label" for="gv-nav-toggle">Menu</label>
+        <button
+          class="gv-menu-btn"
+          id="gv-menu"
+          type="button"
+          aria-expanded="false"
+          aria-controls="gv-mob"
+          data-label-open="Menu"
+          data-label-close="Close"
+        >
+          Menu
+        </button>
+      </div>
+      <nav class="gv-mob" id="gv-mob" aria-label="Mobile navigation">
+        <div class="gv-lbl">Solutions</div>
+        <div class="gv-sub">
+          <a href="../../solutions/creditworthiness-assessment/">Creditworthiness assessment</a
+          ><a href="../../solutions/identity-verification/" aria-current="page">Identity verification</a
+          ><a href="../../solutions/contract-signing/">Contract signing</a>
+        </div>
+        <a href="../../case-studies/">Case studies</a>
+        <a href="../../blog/">Blog</a>
+        <a href="../../about/">About us</a>
+        <a href="../../contact/">Contact</a>
+        <a class="gv-btn gv-pri gv-cta" href="../../contact/?zdroj=identyc">Book a demo</a>
+        <div class="gv-lang" role="group" aria-label="Language">
+          <a href="../../../cs/reseni/overeni-identity/" hreflang="cs" lang="cs" data-lang="cs" aria-label="Česky">CZ</a
+          ><a
+            href="../../../en/solutions/identity-verification/"
+            hreflang="en"
+            lang="en"
+            data-lang="en"
+            aria-label="English"
+            aria-current="true"
+            >EN</a
+          >
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero">
+        <div class="c">
+          <nav class="crumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../../">Home</a></li>
+              <li aria-current="page">Identity verification</li>
+            </ol>
+          </nav>
+          <div class="hg">
+            <div class="hero-copy">
+              <p class="badge">Identyc · add-on to fully digital onboarding</p>
+              <h1>Verify that a real person is applying. Online, no branch visit.</h1>
+              <p class="lead">
+                Identyc adds biometric identity verification to fully digital onboarding: it compares the customer's face with the photo on
+                their document and checks that there is a live person in front of the camera. You receive the result as data in your system.
+                Ready for EUDI, the European Digital Identity.
+              </p>
+              <div class="ctas">
+                <a class="btn pri" href="../../contact/?zdroj=identyc">Book a demo</a
+                ><a class="btn ghost" href="#what-it-is">How it works</a>
+              </div>
+            </div>
+            <div class="vis" aria-hidden="true">
+              <div class="bundle b-id">
+                <div class="tile">
+                  <div><b>Document</b></div>
+                </div>
+                <div class="tile"><b>Live selfie</b></div>
+                <div class="tile">
+                  <div><b>Liveness check</b></div>
+                </div>
+                <div class="tile">
+                  <div><b>EUDI-ready</b></div>
+                </div>
+                <div class="tile"><b>Verification result</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="applicant-journey" aria-labelledby="co-je-h">
+        <div class="c mb-section" id="what-it-is">
+          <div class="head sec-head max-none">
+            <h2 id="co-je-h">What is Identyc</h2>
+            <p class="lead answer-p">
+              Identyc is the Goodveri add-on module for biometric verification of a customer's identity online: a live selfie, a liveness
+              check based on micro-expressions and micro-movements, and a face match against the document. It evaluates the result according
+              to your rules, flags unclear cases for manual review and delivers JSON data through one API. You can use it on its own or
+              together with Finspector. Identyc is EUDI-ready.
+            </p>
+          </div>
+        </div>
+        <div class="c jg">
+          <div>
+            <div class="head sec-head mb-block">
+              <p class="eyebrow">The applicant journey</p>
+              <h2 id="cesta-h">The applicant stays with you, under your brand</h2>
+              <p class="lead">Identyc runs in your web form. The applicant never leaves.</p>
+            </div>
+            <ol class="flow-steps vsteps">
+              <li><span>They choose a document.</span></li>
+              <li><span>They take a photo of it.</span></li>
+              <li><span>They take a selfie following the prompts.</span></li>
+              <li>
+                <span><b>Done.</b> The data is in your system.</span>
+              </li>
+            </ol>
+          </div>
+          <div class="phone-w">
+            <div
+              class="ph phone"
+              role="img"
+              aria-label="The applicant journey: document selection, document photo, live selfie with prompts, verification in progress, verification complete"
+            >
+              <div class="scr on" aria-hidden="true">
+                <div class="lg"></div>
+                <p class="q">Choose a document</p>
+                <div class="o">ID card</div>
+                <div class="o">Driving licence</div>
+                <div class="o">Passport</div>
+                <div class="go">CONTINUE</div>
+              </div>
+              <div class="scr" aria-hidden="true">
+                <div class="lg"></div>
+                <p class="q">Take a photo of the document</p>
+                <div class="dcard"><i></i><i></i><i></i><i></i></div>
+                <div class="go">CONTINUE</div>
+              </div>
+              <div class="scr" aria-hidden="true">
+                <div class="lg"></div>
+                <p class="q">Live selfie</p>
+                <div class="rg">
+                  <svg viewBox="0 0 40 44" fill="currentColor" aria-hidden="true">
+                    <circle cx="20" cy="15" r="9"></circle>
+                    <path d="M2 44c0-12 8-18 18-18s18 6 18 18z"></path>
+                  </svg>
+                </div>
+                <span class="cue">↶ ↷ Turn your head</span>
+                <div class="go">CONTINUE</div>
+              </div>
+              <div class="scr" aria-hidden="true">
+                <div class="lg"></div>
+                <p class="q">Verifying</p>
+                <div class="proc">
+                  <div class="gl w-100"></div>
+                  <div class="gl w-84"></div>
+                  <div class="gl w-92"></div>
+                  <div class="gl w-60"></div>
+                </div>
+              </div>
+              <div class="scr" aria-hidden="true">
+                <div class="lg"></div>
+                <div class="okc">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M5 12.5l4.5 4.5L19 7.5"></path>
+                  </svg>
+                </div>
+                <p class="q done-t">Verification complete</p>
+                <p class="done-t done-note">Application continues.</p>
+                <div class="go">CONTINUE</div>
+              </div>
+            </div>
+            <p class="after-strip">Example of the applicant journey in your brand environment.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="liveness" aria-labelledby="p2-h">
+        <div class="c">
+          <div class="head sec-head">
+            <p class="eyebrow">A live person, not a photograph</p>
+            <h2 id="p2-h">Liveness verification that helps detect fraud attempts</h2>
+            <p class="lead">
+              A photo of a document doesn't prove that its owner is holding it. That's why Identyc also verifies the person in front of the
+              camera.
+            </p>
+          </div>
+          <div class="insights">
+            <section class="ins rev" aria-labelledby="z1">
+              <div class="ins-t">
+                <h3 id="z1">Head movement, a blink and a match with the document</h3>
+                <p class="lead">
+                  The applicant looks up, turns their head and blinks. Identyc evaluates liveness from micro-expressions and
+                  micro-movements, and compares the face with the photo on the document.
+                </p>
+                <ul class="caps">
+                  <li>Liveness check</li>
+                  <li>Biometric face match against the document</li>
+                  <li>Verification can't be completed without a live person</li>
+                </ul>
+              </div>
+              <figure
+                class="ins-fig"
+                role="img"
+                aria-label="Live selfie with prompts to move the head and blink, and a comparison with the document photo resulting in a match. Illustrative data."
+              >
+                <div class="dash2" aria-hidden="true">
+                  <div class="dh">
+                    <p class="dt">Live selfie · liveness check</p>
+                    <span class="il">Illustrative data</span>
+                  </div>
+                  <div class="selfie">
+                    <div class="row">
+                      <div class="ring2">
+                        <svg viewBox="0 0 40 44" fill="currentColor" aria-hidden="true">
+                          <circle cx="20" cy="15" r="9"></circle>
+                          <path d="M2 44c0-12 8-18 18-18s18 6 18 18z"></path>
+                        </svg>
+                      </div>
+                      <div class="cues">
+                        <span class="cue">↑ Look up</span>
+                        <span class="cue">↶ ↷ Turn your head</span>
+                        <span class="cue"
+                          ><svg viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                            <rect x="1" y="1" width="18" height="10" rx="5"></rect>
+                            <circle cx="14" cy="6" r="2.4" fill="currentColor" stroke="none"></circle></svg
+                          >Blink</span
+                        >
+                      </div>
+                    </div>
+                    <div class="match">
+                      <span class="th"
+                        ><svg viewBox="0 0 40 44" fill="currentColor" aria-hidden="true">
+                          <circle cx="20" cy="15" r="9"></circle>
+                          <path d="M2 44c0-12 8-18 18-18s18 6 18 18z"></path></svg
+                      ></span>
+                      <span>↔</span>
+                      <span class="th"
+                        ><svg viewBox="0 0 40 44" fill="currentColor" aria-hidden="true">
+                          <circle cx="20" cy="15" r="9"></circle>
+                          <path d="M2 44c0-12 8-18 18-18s18 6 18 18z"></path></svg
+                      ></span>
+                      <span class="okp">✓ match</span>
+                    </div>
+                  </div>
+                </div>
+              </figure>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="document-selfie" aria-labelledby="p1-h">
+        <div class="c">
+          <div class="head sec-head">
+            <p class="eyebrow">Remote verification</p>
+            <h2 id="p1-h">Document and selfie: applicants verify themselves online, no branch visit</h2>
+            <p class="lead">
+              Checking documents by hand delays approval and takes up your team's time. With Identyc, applicants verify themselves directly
+              in your application form.
+            </p>
+          </div>
+          <div class="insights">
+            <section class="ins" aria-labelledby="d1">
+              <div class="ins-t">
+                <h3 id="d1">Accepted documents</h3>
+                <ul class="doc-chips" aria-label="Accepted documents">
+                  <li>ID card</li>
+                  <li>Driving licence</li>
+                  <li>Passport</li>
+                </ul>
+                <p class="lead">
+                  The applicant photographs the document directly in your application form. Identyc compares it with the live selfie and
+                  passes on the details as structured data.
+                </p>
+                <ul class="caps">
+                  <li>One or two of them, in a combination you choose</li>
+                  <li>Verification can't be completed without a document</li>
+                </ul>
+              </div>
+              <figure
+                class="ins-fig"
+                role="img"
+                aria-label="Selecting and scanning an ID card and the details extracted from it: name, date of birth, document number. Illustrative data."
+              >
+                <div class="dash2" aria-hidden="true">
+                  <div class="dh">
+                    <p class="dt">Document scan</p>
+                    <span class="il">Illustrative data</span>
+                  </div>
+                  <div class="dtabs">
+                    <span class="ch on">ID card</span><span class="ch">Driving licence</span><span class="ch">Passport</span>
+                  </div>
+                  <div class="idc">
+                    <span class="scanl"></span>
+                    <div class="pic">
+                      <svg viewBox="0 0 40 44" fill="currentColor" aria-hidden="true">
+                        <circle cx="20" cy="15" r="9"></circle>
+                        <path d="M2 44c0-12 8-18 18-18s18 6 18 18z"></path>
+                      </svg>
+                    </div>
+                    <div class="flds">
+                      <div class="f"><small>Name</small><b>xxxxx xxxxxxx</b></div>
+                      <div class="f"><small>Date of birth</small><b>xx. xx. xxxx</b></div>
+                      <div class="f"><small>Document number</small><b>xxx xxx xxx</b></div>
+                      <div class="f"><small>Valid until</small><b>xx / xxxx</b></div>
+                    </div>
+                  </div>
+                  <div class="chips">
+                    <span class="ch k">Output</span><span class="ch">Structured data</span><span class="ch">JSON</span>
+                  </div>
+                </div>
+              </figure>
+            </section>
+          </div>
+
+          <div class="eudi-b" id="eudi">
+            <p class="eyebrow">EUDI</p>
+            <h3 class="h3-lg">EUDI-ready</h3>
+            <p class="lead">Identyc is ready for EUDI, the European Digital Identity.</p>
+            <a class="arrow" href="../../blog/">European Digital Identity (EUDI): what it will change in online customer verification</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="rules" aria-labelledby="p3-h">
+        <div class="c">
+          <div class="head sec-head">
+            <p class="eyebrow">You stay in control</p>
+            <h2 id="p3-h">You set the verification rules</h2>
+            <p class="lead">Clear cases pass or fail straight away. Manual work is only left for the unclear ones.</p>
+          </div>
+          <div class="insights">
+            <section class="ins" aria-labelledby="r1">
+              <div class="ins-t">
+                <h3 id="r1">Results based on your rules, manual review only for unclear cases</h3>
+                <p class="lead">
+                  We evaluate the verification result according to your internal rules. You decide which documents you accept and in what
+                  combination. If the details from the document or selfie don't match, Identyc flags the case for manual review and your
+                  operator resolves it in an interactive dashboard. You receive the result and the data through one API in JSON format:
+                </p>
+                <ul class="caps">
+                  <li>Personal details from the document</li>
+                  <li>Biometric data: face match and liveness</li>
+                  <li>Data quality rating</li>
+                  <li>Flagging of cases for manual review</li>
+                </ul>
+              </div>
+              <figure
+                class="ins-fig"
+                role="img"
+                aria-label="Settings for accepted documents, three verification results and a sample of the JSON data. Illustrative data."
+              >
+                <div class="dash2" aria-hidden="true">
+                  <div class="dh">
+                    <p class="dt">Your verification rules</p>
+                    <span class="il">Illustrative data</span>
+                  </div>
+                  <div>
+                    <p class="ds mb-10">Accepted documents</p>
+                    <div class="dtabs">
+                      <span class="ch on">ID card</span><span class="ch on">Driving licence</span><span class="ch on">Passport</span
+                      ><span class="ch k">Number: 1 or 2</span>
+                    </div>
+                  </div>
+                  <div class="rl outc">
+                    <div class="r"><span>Details, face and liveness all match</span><span class="ch ok2">Verified</span></div>
+                    <div class="r"><span>No document or no live person</span><span class="ch k">Not verified</span></div>
+                    <div class="r"><span>Details don't match</span><span class="ch f">Manual review</span></div>
+                  </div>
+                  <pre class="jsn">{ <em>"document"</em>: <u>"ID card"</u>,
+  <em>"face_match"</em>: <u>true</u>, <em>"liveness"</em>: <u>"verified"</u>,
+  <em>"data_quality"</em>: <u>"…"</u>, <em>"flags"</em>: [] }</pre>
+                </div>
+              </figure>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="audit" aria-labelledby="audit-h">
+        <div class="c">
+          <div class="head sec-head">
+            <p class="eyebrow">Regulation and audit</p>
+            <h2 id="audit-h">Every verification is documented</h2>
+            <p class="lead">In an inspection you have to show how you verified the client. With Identyc you can trace it.</p>
+          </div>
+          <div class="ag">
+            <ul class="comp">
+              <li>
+                <span class="bic" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="12" cy="12" r="8.5"></circle>
+                    <path d="M12 7v5l3 2"></path></svg
+                ></span>
+                <div>
+                  <h3>Audit trail</h3>
+                  <p>Every onboarding step leaves an audit trail.</p>
+                </div>
+              </li>
+              <li>
+                <span class="bic" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect x="3.5" y="6" width="17" height="12" rx="2"></rect>
+                    <circle cx="9" cy="12" r="2.2"></circle>
+                    <path d="M13.5 10.5h4M13.5 13.5h3"></path></svg
+                ></span>
+                <div>
+                  <h3>EUDI</h3>
+                  <p>The solution is ready for the European Digital Identity (EUDI).</p>
+                </div>
+              </li>
+              <li>
+                <span class="bic" aria-hidden="true"
+                  ><svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path>
+                    <path d="M9 12l2 2 4-4"></path></svg
+                ></span>
+                <div>
+                  <h3>Regulation</h3>
+                  <p>Compliant with CCD2, EUDI, DORA and NIS2.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="use-cases" aria-labelledby="pouz-h">
+        <div class="c">
+          <div class="head sec-head">
+            <p class="eyebrow">Who it's for</p>
+            <h2 id="pouz-h">Identity verification for non-bank lenders, banks and BNPL</h2>
+          </div>
+          <div class="cards3">
+            <article class="card3">
+              <h3>Non-bank lenders</h3>
+              <p>Verify applicants online even with a small team.</p>
+            </article>
+            <article class="card3">
+              <h3>Banks</h3>
+              <p>Verify a new client without a branch visit.</p>
+            </article>
+            <article class="card3">
+              <h3>BNPL</h3>
+              <p>Verify the customer's identity right at the point of a buy now, pay later purchase.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="demo2" aria-labelledby="demo2-h">
+        <div class="c">
+          <div class="box">
+            <div><h2 id="demo2-h">We'll walk through your process and show where Identyc saves manual verification</h2></div>
+            <div class="act">
+              <a class="btn dark" href="../../contact/?zdroj=identyc">Book a demo</a>
+              <p class="rep">
+                We'll show you the whole verification, from the document scan to the liveness check, and discuss which documents you want to
+                accept.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="modules" aria-labelledby="mod-h">
+        <div class="c">
+          <div class="head sec-head">
+            <p class="eyebrow">Complete the journey</p>
+            <h2 id="mod-h">Part of fully digital onboarding</h2>
+          </div>
+          <div class="cards3">
+            <article class="card3">
+              <h3>Creditworthiness assessment</h3>
+              <p>
+                The core of the whole journey: KYC/AML and creditworthiness assessment from open banking or PDF statements, including
+                account owner verification with a CZK 0.01 payment. One journey, one API.
+              </p>
+              <a class="arrow" href="../../solutions/creditworthiness-assessment/">Learn more about creditworthiness assessment</a>
+            </article>
+            <article class="card3">
+              <h3>Contract signing</h3>
+              <p>
+                At the end of the journey the applicant signs the contract: by SMS confirmation or with a qualified electronic signature,
+                depending on the contract type.
+              </p>
+              <a class="arrow" href="../../solutions/contract-signing/">Learn more about contract signing</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec faq" id="faq" aria-labelledby="faq-h">
+        <div class="c">
+          <div class="head"><h2 id="faq-h">Frequently asked questions</h2></div>
+          <div class="qa">
+            <details name="faq" open="">
+              <summary>
+                <h3>Who decides on the verification result?</h3>
+                <span class="pm" aria-hidden="true">+</span>
+              </summary>
+              <p>
+                We evaluate the verification result according to your internal rules. Clear cases pass or fail, and we flag unclear ones for
+                manual review. Your operator resolves those in the interactive operator dashboard. Your system decides on the loan, not
+                Goodveri.
+              </p>
+            </details>
+            <details name="faq">
+              <summary>
+                <h3>How does Identyc help detect fraud attempts?</h3>
+                <span class="pm" aria-hidden="true">+</span>
+              </summary>
+              <p>
+                Identyc compares the face in the selfie with the photo on the document and checks liveness, which helps detect fraud
+                attempts. It flags disputed cases for manual review.
+              </p>
+            </details>
+            <details name="faq">
+              <summary>
+                <h3>How much does Identyc cost?</h3>
+                <span class="pm" aria-hidden="true">+</span>
+              </summary>
+              <p>
+                The price depends mainly on the volume of verifications. Book a demo, and we'll walk through your process and prepare a
+                quote based on your needs.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="site-footer">
+      <div class="gv-c gv-foot">
+        <div class="gv-foot-top">
+          <div class="gv-foot-brand">
+            <a class="gv-logo" href="../../"
+              ><img src="../../../assets/img/logo.svg" width="142" height="22" alt="Goodveri" loading="lazy"
+            /></a>
+            <p>
+              Goodveri is fully digital customer onboarding for regulated companies: KYC/AML and creditworthiness assessment in a single
+              process, with identity verification and electronic contract signing. It runs directly in your web form and returns all data
+              through one API.
+            </p>
+          </div>
+          <nav aria-label="Solutions in the footer">
+            <p class="gv-foot-t">Solutions</p>
+            <ul>
+              <li><a href="../../solutions/creditworthiness-assessment/">Creditworthiness assessment</a></li>
+              <li><a href="../../solutions/identity-verification/" aria-current="page">Identity verification</a></li>
+              <li><a href="../../solutions/contract-signing/">Contract signing</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Company in the footer">
+            <p class="gv-foot-t">Company</p>
+            <ul>
+              <li><a href="../../case-studies/">Case studies</a></li>
+              <li><a href="../../blog/">Blog</a></li>
+              <li><a href="../../about/">About us</a></li>
+              <li><a href="../../contact/">Contact</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Legal information in the footer">
+            <p class="gv-foot-t">Legal</p>
+            <ul>
+              <li><a href="../../privacy-policy/">Privacy policy</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="gv-foot-bot">
+          <span class="gv-comp">Compliant with CCD2, EUDI, DORA and NIS2</span>
+          <div class="gv-lang" role="group" aria-label="Language">
+            <a href="../../../cs/reseni/overeni-identity/" hreflang="cs" lang="cs" data-lang="cs" aria-label="Česky">CZ</a
+            ><a
+              href="../../../en/solutions/identity-verification/"
+              hreflang="en"
+              lang="en"
+              data-lang="en"
+              aria-label="English"
+              aria-current="true"
+              >EN</a
+            >
+          </div>
+          <span class="gv-copy"
+            >© 2026 Goodveri. All rights reserved.<br />The Goodveri service is operated by SokordiaTech s.r.o., company ID 09264515,
+            Antonínská 564/18, 602 00 Brno, Czech Republic<br /><a href="mailto:hello@goodveri.com">hello@goodveri.com</a></span
+          >
+        </div>
+      </div>
+    </footer>
+    <div class="stk" id="stk" role="region" aria-label="Book a demo">
+      <a class="btn pri" href="../../contact/?zdroj=identyc">Book a demo</a>
+    </div>
+  </body>
+</html>
