@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zaplo: o 30 % vyšší průchodnost žádostí o úvěr | Goodveri</title>
+<meta name="description" content="Pro nebankovní poskytovatele úvěrů: jak Zaplo s jedním API pro open banking a PDF výpisy zvýšilo průchodnost žádostí o 30 % a snížilo počet dodavatelů.">
+<meta name="robots" content="noindex,nofollow"><!-- prototype draft: keep out of indexes -->
+<!-- URL slug (CMS field): /pripadove-studie/zaplo/ -->
+<!-- canonical placeholder: <link rel="canonical" href="https://[DOMÉNA]/pripadove-studie/zaplo/"> -->
+<!-- hreflang placeholders: <link rel="alternate" hreflang="cs" href="https://[DOMÉNA]/pripadove-studie/zaplo/"> / <link rel="alternate" hreflang="en" href="https://[DOMÉNA]/en/[EN-SLUG]/"> / <link rel="alternate" hreflang="x-default" href="https://[DOMÉNA]/pripadove-studie/zaplo/"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<!-- Article + BreadcrumbList JSON-LD, commented out until approved. Activate by removing the comment markers (datePublished/dateModified to be added by CMS).
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://[DOMÉNA]/pripadove-studie/zaplo/#article",
+      "mainEntityOfPage": "https://[DOMÉNA]/pripadove-studie/zaplo/",
+      "inLanguage": "cs",
+      "headline": "O 30 % vyšší průchodnost žádostí o úvěr díky jednomu API pro ověření úvěruschopnosti",
+      "description": "Zaplo nahradilo několik dodavatelů jedním řešením: open banking, PDF výpisy a ověřovací platby v jednom toku.",
+      "about": {
+        "@type": "Organization",
+        "name": "Zaplo"
+      },
+      "author": {
+        "@id": "https://[DOMÉNA]/#organization"
+      },
+      "publisher": {
+        "@id": "https://[DOMÉNA]/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Domů",
+          "item": "https://[DOMÉNA]/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Případové studie",
+          "item": "https://[DOMÉNA]/pripadove-studie/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Zaplo"
+        }
+      ]
+    }
+  ]
+}
+</script>
+-->
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0c0f0e; --surface:#141917; --surface-2:#1a201e; --line:#26302c; --line-2:#323d38;
+  --ink:#f3f6f4; --ink-2:#b4beb9; --ink-3:#8b9690;
+  --neon:#06fdaf; --neon-ink:#03291c; --neon-12:#06fdaf1f; --mint:#9fc9a7; --mint-ink:#10261a;
+  --display:"Inter Tight","TT Commons",Inter,system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gutter:max(20px,env(safe-area-inset-left,0px));
+  --sec:clamp(56px,8vw,112px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.c{max-width:1200px;margin:0 auto;padding-left:var(--gutter);padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sec{padding-block:var(--sec)}
+.sec+.sec{border-top:1px solid var(--line)}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,68px);line-height:1.05}
+h2{font-size:clamp(28px,3.4vw,44px);line-height:1.1}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.015em}
+p{margin:0}
+ul{margin:0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);line-height:1.55;max-width:60ch}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 16px/1 var(--display);border-radius:999px;padding:17px 26px;border:1px solid transparent;cursor:pointer;min-height:48px;text-align:center}
+.btn.pri{background:var(--neon);color:var(--neon-ink)}
+.btn.ghost{border-color:var(--line-2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink-2)}
+.btn.dark{background:var(--mint-ink);color:#fff}
+.arrow{display:inline-flex;align-items:center;gap:10px;font-weight:500;color:var(--ink);min-height:44px}
+.arrow::after{content:"\2192";color:var(--neon)}
+.badge{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--neon);border:1px solid #06fdaf55;background:var(--neon-12);border-radius:999px;padding:8px 14px;width:fit-content;max-width:100%}
+.badge.long{text-transform:none;letter-spacing:.02em;font-size:13.5px;line-height:1.45;border-radius:16px;font-family:var(--display)}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--neon)}
+.ph-box{border:1px dashed var(--line-2);background:var(--surface-2);border-radius:14px;display:grid;place-items:center;text-align:center;padding:12px;color:var(--ink-2);font:400 12.5px/1.4 var(--mono)}
+
+/* header, crumb */
+
+.crumb ol{list-style:none;margin:0 0 clamp(24px,3vw,40px);padding:0;display:flex;flex-wrap:wrap;gap:4px 10px;font:400 13px var(--mono);color:var(--ink-2)}
+.crumb li+li::before{content:"\203A";margin-right:10px;color:var(--ink-3)}
+.crumb a{text-decoration:underline;text-underline-offset:3px;display:inline-block;padding-block:8px}
+.crumb a:hover{color:var(--ink)}
+.crumb li{display:flex;align-items:center}
+
+/* hero */
+.hero{padding-block:clamp(24px,4vw,56px) clamp(24px,4vw,48px)}
+.hero-copy{display:grid;gap:24px;justify-items:start;min-width:0;max-width:960px}
+.client-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.client-row .ph-box{min-width:132px;min-height:48px}
+
+/* cards, chips, lists */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;list-style:none;padding:0;margin:0}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,2.4vw,32px);display:grid;gap:14px;align-content:start}
+.card h3{font-size:clamp(19px,1.8vw,23px);line-height:1.2}
+.card p{color:var(--ink-2);font-size:16.5px}
+.card .note{font-size:14.5px;color:var(--ink-3)}
+.card .arrow{margin-top:4px}
+.caps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.caps li{position:relative;padding-left:28px;color:var(--ink-2);font-size:clamp(16px,1.3vw,18px);line-height:1.5}
+.caps li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--neon)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--surface-2);border:1px solid var(--line-2);border-radius:999px;padding:7px 14px;min-height:36px;display:inline-flex;align-items:center;font-size:14.5px;color:var(--ink)}
+.cta-inline{background:var(--surface-2);border:1px solid var(--line-2);border-radius:22px;padding:clamp(24px,3vw,40px);display:grid;gap:16px;justify-items:start}
+.cta-inline h3,.cta-inline h2{font-size:clamp(21px,2.2vw,28px);line-height:1.25;max-width:32ch}
+.cta-inline p{color:var(--ink-2);max-width:56ch}
+.band{padding-block:clamp(24px,3vw,40px)}
+.band .box{background:var(--mint);color:var(--mint-ink);border-radius:28px;padding:clamp(32px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:28px;align-items:center}
+.band h2{font-size:clamp(26px,3.4vw,44px)}
+.band p{margin-top:14px;font-size:18px;max-width:50ch;opacity:.85}
+
+/* footer, notes */
+
+.pnotes{border-top:1px dashed var(--line-2);padding-block:40px 64px;font-size:14px;color:var(--ink-2)}
+.pnotes summary{cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.pnotes .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:24px}
+.pnotes p.h{margin:0 0 8px;color:var(--ink);font-weight:500;font-size:15px}
+.pnotes ul{padding-left:18px;display:grid;gap:6px}
+.pnotes code{font-family:var(--mono);font-size:12.5px}
+
+.sum-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.facts{gap:20px;margin:0}
+.facts dt{font:500 11.5px var(--mono);letter-spacing:.12em;color:var(--ink-2)}
+.facts dd{margin:2px 0 0;font-size:clamp(16px,1.4vw,18px);color:var(--ink)}
+.nums{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+.nums .card{gap:6px;padding-block:20px}
+.nums strong{font-size:clamp(36px,4.4vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:500;color:var(--neon)}
+.nums span{color:var(--ink-2);font-size:16px}
+.cs-section .c{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(24px,5vw,80px);align-items:start}
+.cs-section .body{display:grid;gap:20px;min-width:0}
+.cs-section .body p{color:var(--ink-2);max-width:64ch;font-size:clamp(16px,1.3vw,18px)}
+.cs-quote{min-height:120px;font:400 14px var(--display)}
+@media (max-width:959px){.sum-grid,.cs-section .c{grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:959px){
+  
+  
+  
+  
+  
+  .cards,.cards.four{grid-template-columns:minmax(0,1fr)}
+  .cards.two{grid-template-columns:minmax(0,1fr)}
+  .band .box{grid-template-columns:minmax(0,1fr)}
+}
+@media (min-width:640px) and (max-width:959px){.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){
+  body{font-size:16px}
+  .btn{width:100%}
+  .client-row .btn{width:auto}
+}
+</style>
+</head>
+<body data-page="pripadove-studie-zaplo">
+<!-- shell:header:start (generated by build-shell.py, do not edit by hand) -->
+<a class="gv-skip" href="#main">Přeskočit na obsah</a>
+<div class="ccd2-bar" id="gv-ccd2" role="region" aria-label="Upozornění CCD2"><div class="gv-c"><span>Týká se vás CCD2?</span><a href="blog-ccd2.html">Jak se připravit →</a><button type="button" aria-label="Zavřít lištu" id="gv-ccd2-x">×</button></div></div>
+<header id="site-header">
+<input type="checkbox" id="gv-nav-toggle" class="gv-toggle" aria-label="Otevřít menu">
+<div class="gv-c gv-head">
+<a class="gv-logo" href="index.html" aria-label="Goodveri, domů"><i></i>goodveri</a>
+<nav class="gv-nav" aria-label="Hlavní navigace">
+<div class="gv-dd"><button class="gv-dd-btn" type="button" id="gv-dd-btn" aria-expanded="false" aria-controls="gv-dd-menu">Řešení</button>
+<ul class="gv-dd-menu" id="gv-dd-menu"><li><a href="identyc.html">Ověření identity</a></li><li><a href="finspector.html">Ověření úvěruschopnosti</a></li><li><a href="signature.html">Podpis smlouvy</a></li></ul></div>
+<a href="pripadove-studie.html" aria-current="true">Případové studie</a><a href="blog.html">Blog</a><a href="o-nas.html">O nás</a><a href="kontakt.html">Kontakt</a>
+</nav>
+<a class="gv-btn gv-pri gv-cta" href="kontakt.html?zdroj=pripadove-studie-zaplo">Domluvit demo</a>
+<label class="gv-menu-label" for="gv-nav-toggle">Menu</label>
+<button class="gv-menu-btn" id="gv-menu" type="button" aria-expanded="false" aria-controls="gv-mob">Menu</button>
+</div>
+<nav class="gv-mob" id="gv-mob" aria-label="Mobilní navigace">
+<div class="gv-lbl">Řešení</div><div class="gv-sub"><a href="identyc.html">Ověření identity</a><a href="finspector.html">Ověření úvěruschopnosti</a><a href="signature.html">Podpis smlouvy</a></div>
+<a href="pripadove-studie.html" aria-current="true">Případové studie</a><a href="blog.html">Blog</a><a href="o-nas.html">O nás</a><a href="kontakt.html">Kontakt</a>
+<a class="gv-btn gv-pri gv-cta" href="kontakt.html?zdroj=pripadove-studie-zaplo">Domluvit demo</a>
+</nav>
+</header>
+<!-- shell:header:end -->
+
+<main id="main">
+  <div class="c"><nav class="crumb" aria-label="Drobečková navigace" style="padding-top:20px"><ol><li><a href="index.html">Domů</a></li><li><a href="pripadove-studie.html">Případové studie</a></li><li aria-current="page">Zaplo</li></ol></nav></div>
+
+  <section class="hero cs-intro" style="padding-top:0">
+    <div class="c"><div class="hero-copy">
+      <p class="badge">Případová studie</p>
+      <h1>O 30 % vyšší průchodnost žádostí o úvěr díky jednomu API pro ověření úvěruschopnosti</h1>
+      <p class="lead">Zaplo nahradilo několik dodavatelů jedním řešením: open banking, PDF výpisy a ověřovací platby v jednom toku, přímo v jeho vlastním rozhraní.</p>
+      <div class="client-row"><div class="ph-box" role="img" aria-label="Logo klienta Zaplo (zástupný blok)">[LOGO: Zaplo]</div><p class="badge long">Spotřebitelské úvěry · Nebankovní finanční služby</p></div>
+      <a data-cta class="btn pri" href="kontakt.html?zdroj=pripadove-studie-zaplo">Domluvit demo</a>
+    </div></div>
+  </section>
+
+  <section class="sec cs-summary" aria-labelledby="prehled-h">
+    <div class="c">
+      <h2 id="prehled-h" style="margin-bottom:32px">Fakta v kostce</h2>
+      <div class="sum-grid">
+        <dl class="facts card">
+          <div><dt>KLIENT</dt><dd>Zaplo, spotřebitelské úvěry, nebankovní finanční služby</dd></div>
+          <div><dt>POUŽITÍ</dt><dd>Posouzení úvěruschopnosti žadatelů o spotřebitelský úvěr, onboarding v souladu s AML</dd></div>
+          <div><dt>VÝZVA</dt><dd>Drahé a roztříštěné řešení od několika dodavatelů, těžko přizpůsobitelné rozhraní Zaplo</dd></div>
+          <div><dt>ŘEŠENÍ</dt><dd>Jedno API: open banking (AIS), PDF výpisy, ověřovací platby (PIS)</dd></div>
+          <div><dt>VÝSLEDEK</dt><dd>+30 % průchodnost žádostí, nižší míra odpadání žadatelů, jednodušší správa dodavatelů a licencí</dd></div>
+          <div><dt>NASAZENÍ</dt><dd>Do dvou týdnů od podpisu smlouvy; vlastní integrace asi 1,5 dne; v ostrém provozu čtyři roky</dd></div>
+        </dl>
+        <ul class="nums">
+          <li class="card"><strong>+30 %</strong><span>průchodnost žádostí o úvěr</span></li>
+          <li class="card"><strong>2 týdny</strong><span>od podpisu smlouvy do ostrého provozu</span></li>
+          <li class="card"><strong>1,5 dne</strong><span>vlastní technická integrace</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cs-section" aria-labelledby="vyzva-h">
+    <div class="c"><h2 id="vyzva-h">Výzva</h2><div class="body">
+      <p>Zaplo chtělo zlepšit posuzování úvěruschopnosti žadatelů o spotřebitelský úvěr. Dosavadní řešení bylo drahé a roztříštěné: open banking zajišťovala konzultační firma ve spolupráci s partnerskou bankou.</p>
+      <p>Z toho plynuly čtyři problémy:</p>
+      <ul class="caps">
+        <li>vysoké provozní náklady i náklady na dodavatele,</li>
+        <li>žadatel procházel několik ověřovacích kroků v různých rozhraních,</li>
+        <li>omezená možnost přizpůsobit proces rozhraní a UX Zaplo,</li>
+        <li>závislost na více dodavatelích pro open banking (AIS), platební iniciaci (PIS), zpracování dokumentů a ověřovací platby.</li>
+      </ul>
+      <p>Cílem bylo zjednodušit funnel, zvýšit kvalitu schvalování a snížit riziko, aniž by se zákazníci zdržovali. Zaplo proto prošlo výběrovým řízením s několika zavedenými evropskými poskytovateli open bankingu a fintech služeb.</p>
+    </div></div>
+  </section>
+
+  <section class="sec cs-section" aria-labelledby="reseni-h">
+    <div class="c"><h2 id="reseni-h">Řešení</h2><div class="body">
+      <p>Goodveri dodalo jeden sjednocený modul pro ověření úvěruschopnosti. Spojuje tři schopnosti v jednom API:</p>
+      <ul class="caps">
+        <li><strong>Open banking (AIS)</strong> pro přístup k historii transakcí.</li>
+        <li><strong>Zpracování PDF výpisů</strong> pro žadatele bez internetového bankovnictví.</li>
+        <li><strong>Ověřovací platby (PIS)</strong> pro podporu procesů AML a potvrzení vlastnictví účtu.</li>
+      </ul>
+      <p>Zaplo tak nemusí řídit více dodavatelů a smluv. Licence pro AIS i PIS jsou pokryté v rámci jednoho řešení, takže poskytovatel nemusí skládat více partnerů, aby zůstal v souladu s regulací.</p>
+      <p>Zaplo si cenilo hlavně flexibility:</p>
+      <ul class="caps">
+        <li>plná integrace do stávajícího rozhraní Zaplo,</li>
+        <li>vlastní obrazovky souhlasu přizpůsobené cestě uživatele,</li>
+        <li>online i offline žadatelé v jednom toku.</li>
+      </ul>
+      <p>Řešení bylo nasazeno do dvou týdnů od podpisu smlouvy a vlastní technická integrace trvala asi 1,5 dne. Zaplo oceňuje také rychlou reakci: místo týdenních prodlev okamžité reakce a přímý kontakt na odborníky při implementaci i ladění. Služba běží v ostrém provozu čtyři roky.</p>
+    </div></div>
+  </section>
+
+  <section class="sec cs-section" aria-labelledby="vysledek-h">
+    <div class="c"><h2 id="vysledek-h">Výsledky</h2><div class="body">
+      <p>S novým nastavením Zaplo dosáhlo měřitelného zlepšení v celém funnelu.</p>
+      <h3>Dopad na byznys</h3>
+      <ul class="caps">
+        <li><strong>+30 % průchodnost funnelu</strong> (žádostí o úvěr)</li>
+        <li>vyšší míra schvalování</li>
+        <li>nižší náklady na riziko</li>
+        <li>méně žadatelů, kteří proces opustí</li>
+      </ul>
+      <h3>Provozní přínosy</h3>
+      <ul class="caps">
+        <li>do jednoho toku se dostanou online i offline žadatelé</li>
+        <li>zpracování dokumentů v různých formátech, které žadatelé nahrají</li>
+        <li>jednodušší správa dodavatelů a licencí</li>
+      </ul>
+      <h3>Zkušenost žadatele</h3>
+      <ul class="caps">
+        <li>méně přihlašování a přesměrování</li>
+        <li>více ověřovacích kroků dokončených v jednom toku</li>
+        <li>kratší a srozumitelnější onboarding</li>
+      </ul>
+      <div class="cta-inline">
+        <h3>Chcete zjednodušit ověření úvěruschopnosti a získat víc dokončených žádostí?</h3>
+        <p>Projdeme s vámi váš proces a navrhneme, jak Goodveri zapojit.</p>
+        <a data-cta class="btn pri" href="kontakt.html?zdroj=pripadove-studie-zaplo">Domluvit demo</a>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sec cs-modules" aria-labelledby="moduly-h">
+    <div class="c">
+      <h2 id="moduly-h" style="margin-bottom:32px">Související řešení</h2>
+      <ul class="cards two">
+        <li class="card"><h3>Ověření úvěruschopnosti</h3><p>Příjmy, výdaje a rizikové signály z open bankingu i z PDF výpisů.</p><a class="arrow" href="finspector.html">Prozkoumat Finspector</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec cs-related" aria-labelledby="dalsi-h">
+    <div class="c">
+      <h2 id="dalsi-h" style="margin-bottom:32px">Další případové studie</h2>
+      <ul class="cards two">
+        <li class="card"><div class="ph-box" role="img" aria-label="Logo klienta Bencont (zástupný blok)" style="min-height:96px">[LOGO: Bencont]</div><h3>Od nuly na 300 žádostí denně se třemi operátory</h3><a class="arrow" href="pripadove-studie-bencont.html">Detail řešení pro Bencont</a></li><li class="card"><div class="ph-box" role="img" aria-label="Logo klienta Comfort Money Group (zástupný blok)" style="min-height:96px">[LOGO: Comfort Money Group]</div><h3>Předběžné posouzení za 15 sekund a schvalování v minutách místo hodin</h3><a class="arrow" href="pripadove-studie-comfort-money-group.html">Detail řešení pro Comfort Money Group</a></li>
+      </ul>
+      <p style="margin-top:28px"><a class="btn ghost" href="pripadove-studie.html">Přečíst všechny případové studie</a></p>
+    </div>
+  </section>
+
+  <section class="band cta-band" aria-labelledby="cta-h">
+    <div class="c"><div class="box">
+      <div><h2 id="cta-h">Chcete zjednodušit ověření úvěruschopnosti a získat víc dokončených žádostí?</h2><p>Projdeme s vámi váš proces a navrhneme, jak Goodveri zapojit.</p></div>
+      <a data-cta class="btn dark" href="kontakt.html?zdroj=pripadove-studie-zaplo">Domluvit demo</a>
+    </div></div>
+  </section>
+</main>
+
+<!-- shell:footer:start (generated by build-shell.py, do not edit by hand) -->
+<footer id="site-footer">
+<div class="gv-c gv-foot">
+<div class="gv-foot-top">
+<div class="gv-foot-brand"><a class="gv-logo" href="index.html" aria-label="Goodveri, domů"><i></i>goodveri</a><p>Goodveri je plně digitální onboarding zákazníků pro regulované firmy: ověří identitu i úvěruschopnost žadatele. Běží přímo ve vašem webovém formuláři a všechna data vrací přes jedno API.</p></div>
+<nav aria-label="Řešení v patičce"><p class="gv-foot-t">Řešení</p><ul><li><a href="identyc.html">Ověření identity</a></li><li><a href="finspector.html">Ověření úvěruschopnosti</a></li><li><a href="signature.html">Podpis smlouvy</a></li></ul></nav>
+<nav aria-label="Společnost v patičce"><p class="gv-foot-t">Společnost</p><ul><li><a href="pripadove-studie.html" aria-current="true">Případové studie</a></li><li><a href="blog.html">Blog</a></li><li><a href="o-nas.html">O nás</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+<nav aria-label="Právní informace v patičce"><p class="gv-foot-t">Právní informace</p><ul><li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li></ul></nav>
+</div>
+<div class="gv-foot-bot">
+<span class="gv-comp">V souladu s CCD2, EUDI, DORA a NIS2</span>
+<div class="gv-lang"><a href="index.html" aria-current="true" lang="cs" aria-label="Česky">CZ</a><a role="link" aria-disabled="true" lang="en" aria-label="English (Anglická verze se připravuje)" title="Anglická verze se připravuje">EN</a></div>
+<span class="gv-copy">© 2026 Goodveri. Všechna práva vyhrazena.<br>Goodveri spadá pod společnost SokordiaTech s.r.o., IČO 09264515, Antonínská 564/18, 602 00 Brno<br><a href="mailto:hello@goodveri.com">hello@goodveri.com</a></span>
+</div>
+</div>
+</footer>
+<!-- shell:footer:end -->
+<script src="assets/site.js"></script>
+
+
+</body>
+</html>

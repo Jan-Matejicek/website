@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Podpis smlouvy online: Signature | Goodveri</title>
+<meta name="description" content="Signature: žadatel podepíše smlouvu na konci digitální žádosti. Potvrzení smlouvy pomocí SMS, nebo kvalifikovaný elektronický podpis podle typu smlouvy.">
+<meta name="robots" content="noindex,nofollow"><!-- prototype draft, same as all pages. At launch: index, and include in sitemap.xml (client decision 2026-11-25) -->
+<!-- URL slug (CMS field, proposal): /reseni/podpis-smlouvy/ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Base: tokens, buttons, header, CCD2 bar, band, footer, notes copied from 13-home-prototype-DRAFT.html; skip/dropdown/crumb/hero tiles/FAQ from 18-module-overeni-uveruschopnosti-v3-prototype-DRAFT.html */
+:root{
+  color-scheme:dark;
+  --bg:#0c0f0e; --surface:#141917; --surface-2:#1a201e; --line:#26302c; --line-2:#323d38;
+  --ink:#f3f6f4; --ink-2:#b4beb9; --ink-3:#7c8782;
+  --neon:#06fdaf; --neon-ink:#03291c; --neon-12:#06fdaf1f; --mint:#9fc9a7; --mint-ink:#10261a; --key:#ff6a3d;
+  --display:"Inter Tight","TT Commons",Inter,system-ui,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gutter:max(20px,env(safe-area-inset-left,0px));
+  --sec:clamp(80px,10vw,128px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--display);font-size:17px;line-height:1.6;margin:0;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,svg{max-width:100%}
+.c{max-width:1200px;margin:0 auto;padding-left:var(--gutter);padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sec{padding-block:var(--sec)}
+.sec+.sec{border-top:1px solid var(--line)}
+h1,h2,h3{font-weight:500;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px);line-height:1.02}
+h2{font-size:clamp(30px,3.8vw,48px);line-height:1.08}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.015em}
+p{margin:0}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);line-height:1.55;max-width:56ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"+";color:var(--neon);font-size:15px;letter-spacing:0}
+.head{display:grid;gap:20px;max-width:760px;margin-bottom:clamp(40px,5vw,64px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:500 16px/1 var(--display);border-radius:999px;padding:17px 26px;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:var(--neon);color:var(--neon-ink)}
+.btn.ghost{border-color:var(--line-2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--ink-2)}
+.btn.dark{background:var(--mint-ink);color:#fff}
+.arrow{display:inline-flex;align-items:center;gap:10px;font-weight:500;color:var(--ink)}
+.arrow::after{content:"→";color:var(--neon);transition:transform .2s}
+.arrow:hover::after{transform:translateX(3px)}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
+
+/* CCD2 bar */
+
+/* header */
+
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+
+.badge{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--neon);border:1px solid #06fdaf55;background:var(--neon-12);border-radius:999px;padding:8px 14px}
+/* cta band */
+.band{padding-block:clamp(24px,3vw,40px)}
+.band .box{background:var(--mint);color:var(--mint-ink);border-radius:28px;padding:clamp(40px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:32px;align-items:end}
+.band h2{font-size:clamp(30px,3.6vw,46px)}
+.band p{margin-top:16px;font-size:18px;max-width:50ch;opacity:.85}
+/* footer */
+
+/* proto notes */
+.pnotes{border-top:1px dashed var(--line-2);padding-block:40px 64px;font-size:14px;color:var(--ink-2)}
+.pnotes summary{cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.pnotes .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px;margin-top:24px}
+.pnotes h4{margin:0 0 8px;color:var(--ink);font-weight:500;font-size:15px}
+.pnotes ul{margin:0;padding-left:18px;display:grid;gap:6px}
+
+/* ===== module page additions ===== */
+html{scroll-padding-top:96px}
+
+.crumb ol{list-style:none;margin:0 0 clamp(28px,4vw,48px);padding:0;display:flex;flex-wrap:wrap;gap:10px;font:400 12.5px var(--mono);color:var(--ink-2)}
+.crumb li+li::before{content:"\203A";margin-right:10px;color:var(--ink-3)}
+.crumb a{text-decoration:underline;text-underline-offset:3px}
+.crumb a:hover{color:var(--ink)}
+.hero{padding-block:clamp(32px,5vw,64px) var(--sec)}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center}
+.hero-copy .lead{max-width:50ch}
+.reply{font-size:15px;color:var(--ink-2);margin-top:-14px}
+.badge.long{text-transform:none;letter-spacing:.02em;font-size:13.5px;line-height:1.45;border-radius:16px;font-family:var(--display)}
+.faq .c{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:start}
+.faq .head{position:sticky;top:120px;margin:0}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding-block:20px;min-height:56px;font-size:clamp(17px,1.5vw,19px);font-weight:500}
+.qa summary h3{font-size:inherit;font-weight:500;letter-spacing:0;line-height:1.35;margin:0}
+.qa summary::-webkit-details-marker{display:none}
+.qa details p{color:var(--ink-2);padding-bottom:22px;max-width:60ch}
+
+/* ===== page-specific (file 19, Finspector V4) ===== */
+.hero-copy{display:grid;gap:24px;justify-items:start;min-width:0}
+.hero-copy .lead{max-width:52ch}
+.hero-copy .badge{text-transform:none;letter-spacing:.04em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+.wtop{padding-top:14px}
+.answer-p{max-width:68ch}
+.sec-head{margin-bottom:clamp(32px,4vw,56px)}
+.sec-head .lead{max-width:64ch}
+
+/* insight blocks: simple stacked sections, one image each */
+.insights{display:grid;gap:clamp(56px,7vw,96px)}
+.ins{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
+.ins-t{display:grid;gap:18px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.ins-t h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.025em}
+.ins-t .lead{max-width:44ch}
+.caps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.caps li{position:relative;padding-left:28px;color:var(--ink-2);font-size:clamp(16px,1.3vw,18px);line-height:1.5}
+.caps li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%;background:var(--neon)}
+.caps li.opt{border:1px dashed #06fdaf88;border-radius:12px;padding:10px 14px 10px 38px}
+.caps li.opt::before{left:16px}
+
+.ins-fig{margin:0;min-width:0}
+.dh{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:flex-start}
+.dt{font-weight:500;font-size:clamp(16px,1.5vw,18px);letter-spacing:-.01em;color:var(--ink)}
+.ds{font-size:13px;color:var(--ink-3)}
+.il{font:400 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:7px 11px;white-space:nowrap;align-self:flex-start}
+.ph{border:1px solid var(--line-2);border-radius:28px;background:#0f1412;padding:12px 14px 16px;min-height:360px;display:flex;flex-direction:column;gap:11px;position:relative;box-shadow:0 24px 40px -24px #000}
+.ph::before{content:"";width:44px;height:4px;border-radius:3px;background:#2a3430;align-self:center}
+.ph .lg{border:1px dashed var(--line-2);border-radius:8px;text-align:center;font:400 10.5px var(--mono);color:var(--ink-3);padding:7px 4px}
+.ph .q{font-weight:500;font-size:16px;line-height:1.25;color:var(--ink);margin:4px 0 2px}
+.ph .o{border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+.ph .o i{width:12px;height:12px;border-radius:50%;background:#3a423e;flex:none}
+.ph .gl{height:9px;border-radius:4px;background:#26302c}
+.ph .fld{border:1px solid var(--line-2);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--ink-3);display:grid;gap:2px}
+.ph .fld i{display:block;height:8px;border-radius:4px;background:#26302c;width:70%}
+.ph .go{margin-top:auto;border-radius:10px;background:#d5d9d7;color:#10151a;text-align:center;font:600 12px var(--display);padding:11px 6px;letter-spacing:.03em}
+.ph .okc{width:54px;height:54px;border-radius:50%;background:var(--neon);color:var(--neon-ink);display:grid;place-items:center;margin:14px auto 4px}
+.ph .okc svg{width:55%;height:55%}
+.ph .done-t{text-align:center}
+.phone-w{display:grid;justify-items:center;gap:22px;text-align:center}
+.phone{width:min(264px,100%);min-height:400px;overflow:hidden;text-align:left}
+.phone .scr{position:absolute;inset:30px 14px 16px;display:flex;flex-direction:column;gap:11px;opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.phone .scr.on{opacity:1;transform:none}
+.phone .lg{width:56%;height:24px;align-self:center;padding:0}
+.phone .o .gl{flex:1;max-width:none}
+.card3 .bl{color:var(--ink);font-weight:500;margin:0}
+.btnrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btnrow .arrow{margin-top:0}
+.tbd{font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line-2);border-radius:6px;padding:4px 7px}
+/* benefits, industries, modules cards */
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.card3{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,2.6vw,36px);display:grid;gap:14px;align-content:start}
+.card3 h3{font-size:clamp(20px,1.9vw,24px);line-height:1.2}
+.card3 p{color:var(--ink-2);font-size:16.5px}
+.card3 .arrow{margin-top:6px}
+.card3 .plain{font-weight:500;color:var(--ink)}
+.bic{width:58px;height:58px;border-radius:16px;background:#0f3b2c;color:var(--neon);display:grid;place-items:center}
+.bic svg{width:30px;height:30px}
+.bic.dsh{background:#141917;border:1px dashed #5a6661;color:var(--ink-2)}
+.ben-col{display:grid;gap:12px;align-content:start}
+.opt-flag{margin-bottom:24px}
+.qa summary h3{font-size:inherit;font-weight:500;letter-spacing:0;line-height:1.35;margin:0}
+.band .box{align-items:center}
+.band .act{display:grid;gap:12px;justify-items:start}
+.band .act .rep{font-size:15px;opacity:.85;margin:0}
+.band h2+p{margin-top:16px}
+
+.f-mid{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
+.stk{display:none}
+.pnotes p.h{margin:0 0 8px;color:var(--ink);font-weight:500;font-size:15px}
+.pnotes li code{font-family:var(--mono);font-size:12.5px}
+@media (max-width:959px){
+  
+  
+  
+  
+  
+  .hg,.ins,.src-row,.proof-c,.band .box,.faq .c{grid-template-columns:minmax(0,1fr)}
+  .faq .head{position:static}
+  .cards3{grid-template-columns:minmax(0,1fr)}
+  .flow-steps{grid-template-columns:minmax(0,1fr);gap:10px}
+  .flow-steps li{grid-template-columns:32px minmax(0,1fr);align-items:center;gap:14px}
+  .band .act{justify-items:stretch}
+  .stk{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px max(20px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));background:#0c0f0ef5;border-top:1px solid var(--line);transition:transform .25s,visibility .25s}
+  .stk .btn{width:100%}
+  .js .stk.off{transform:translateY(110%);visibility:hidden}
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .vis{display:none}
+  .ctas{width:100%}.ctas .btn{flex:1 1 100%}
+  .d1{grid-template-columns:minmax(0,1fr)}
+  .pdfv{grid-template-columns:minmax(0,1fr)}
+  .pdfv .arrs{display:none}
+  .banks{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .bank{padding:10px 4px 8px;font-size:11.5px}
+  .bank i{width:26px;height:26px}
+  .band .act .btn{width:100%}
+  
+}
+@media print{.stk{display:none}}
+@media (prefers-reduced-motion:reduce){.stk{transition:none}.btn,.arrow::after,.pm{transition:none}html{scroll-behavior:auto}}
+/* ===== animation: pattern of Home #matice (file 13), scenes from the client's wireframe ===== */
+#flow{--stage:#121614;--outline:#3a423e;--neon-30:#06fdaf4d;--t-1:#eef2ef;--t-2:#9fc9a7;--t-3:#d6efe2;--t-4:#b7e8d2;--t-5:#06fdaf;--t-6:#8ff5cf;--t-ink:#0d1a14;--ink:#fff;--ink-2:#cbcbcb;--ink-3:#8a8a8a;--cols:6;--u:calc(var(--sw,640px)/var(--cols));--vh:420px}
+/* fixed stage height = tallest scene per breakpoint (measured; no height change between scenes) */
+@media (max-width:640px){#flow{--vh:520px}}
+@media (max-width:560px){#flow{--vh:450px}}
+@media (max-width:500px){#flow{--vh:395px}}
+@media (max-width:460px){#flow{--vh:360px}}
+@media (max-width:420px){#flow{--vh:325px}}
+@media (max-width:390px){#flow{--vh:300px}}
+@media (max-width:360px){#flow{--vh:275px}}
+@media (max-width:340px){#flow{--vh:255px}}
+#flow .stage{background:var(--stage);border-radius:20px;padding-block:20px 18px;display:grid;gap:16px;overflow:hidden;border:1px solid var(--line)}
+#flow .st-top{display:flex;flex-wrap:wrap;gap:10px 16px;justify-content:space-between;align-items:center;padding-inline:16px}
+#flow .schema-l{margin:0;font-size:13.5px;color:var(--ink-2);max-width:74ch;line-height:1.45}
+#flow .viewport{padding-inline:16px}
+#flow .track{display:grid;gap:14px}
+#flow .scene{display:grid;gap:14px;align-content:start;min-width:0;border:1px solid #2b3531;border-radius:16px;padding:16px}
+/* static state (no JS, reduced motion): only the end of the story is drawn, the transcript carries the rest */
+#flow:not(.live) .scene:not(#s4){display:none}
+#flow:not(.live) .done{--u:76px}
+#flow .sc-cap{margin:0;display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.45;color:#e6ece9}
+#flow .sc-cap i{font:500 11px/1 var(--mono);font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--neon);color:#06291d;display:grid;place-items:center;flex:none;margin-top:1px}
+#flow .sc-ttl{margin:0;font-weight:500;font-size:clamp(20px,2.2vw,26px);letter-spacing:-.02em;line-height:1.1;color:#fff}
+#flow .lbl{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:0}
+#flow .tile{border-radius:16px;padding:16px;color:var(--t-ink);display:flex;flex-direction:column;gap:10px;transition:transform .7s cubic-bezier(.2,.9,.25,1.15),opacity .45s ease;transform-origin:50% 100%;min-width:0}
+#flow .tile b{font-weight:500;font-size:clamp(16px,1.5vw,19px);line-height:1.15;letter-spacing:-.015em;display:block}
+#flow .tile small{display:block;font:400 10.5px/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.72}
+#flow .tile svg{width:30px;height:30px;flex:none}
+#flow .tile.out{transform:translateY(-14%) scale(.88);opacity:0}
+#flow .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#flow .row2 .tile{min-height:132px;justify-content:space-between}
+/* mosaic: Home's tile language, playfully uneven (spans, rotation, offsets) */
+#flow .bundle{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows,3),calc(var(--u)*.88));width:100%;gap:6px}
+#flow .b-in,#flow .b-out{--rows:3}
+#flow .b-ev{--rows:4}
+#flow .bundle .tile{grid-area:var(--a);padding:calc(var(--u)*.13);border-radius:calc(var(--u)*.2);justify-content:space-between;gap:6px;overflow:hidden;}
+#flow .bundle .tile b{font-size:clamp(12px,calc(var(--u)*.15),18px)}
+#flow .bundle .tile small{font-size:clamp(8px,calc(var(--u)*.085),10.5px);margin-top:0}
+#flow .bundle .tile.out{transform:translateY(-38%) scale(.8);opacity:0}
+#flow .bundle .tile.f b{font-weight:600;color:#1a0a05}
+#flow .pipe{position:relative;height:190px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-inline:2%}
+#flow .pipe svg.line{position:absolute;inset:0;width:100%;height:100%}
+#flow .flow{position:absolute;top:0;bottom:0;left:26%;right:26%;overflow:hidden}
+#flow .snip{position:absolute;left:3%;top:var(--y);transform:translate(0,-50%);white-space:nowrap;font:400 12px var(--mono);background:#151c19;border:1px solid #2b3531;border-radius:8px;padding:5px 9px;color:var(--ink-2)}
+#flow .snip:nth-child(even){left:50%}
+#flow .snip i{font-style:normal;color:var(--ink-3)}
+#flow .snip em{font-style:normal;color:#ff8a66}
+#flow .snip u{text-decoration:none;color:var(--neon)}
+#flow .chipj{position:relative;z-index:1;background:#0f3b2c;border:1px solid var(--neon-30);border-radius:14px;padding:14px 20px;box-shadow:0 0 40px -6px var(--neon-30);transition:transform .6s cubic-bezier(.2,.9,.25,1.2),opacity .45s}
+#flow .chipj b{display:block;line-height:1.15;font-weight:600;font-size:clamp(16px,1.6vw,20px);color:#fff;letter-spacing:-.01em}
+#flow .chipj.out{opacity:0;transform:scale(.8)}
+#flow .ends{display:flex;justify-content:space-between;font:500 10.5px var(--mono);letter-spacing:.12em;color:var(--ink-3)}
+#flow .nodej{position:relative;z-index:1;background:var(--t-3);color:var(--t-ink);border-radius:14px;padding:14px 18px;box-shadow:0 0 40px -10px #d6efe266;transition:transform .6s cubic-bezier(.2,.9,.25,1.2),opacity .45s;max-width:38%}
+#flow .nodej b{display:block;font-weight:500;font-size:clamp(13px,1.4vw,17px);line-height:1.15;letter-spacing:-.01em}
+#flow .nodej.out{opacity:0;transform:scale(.8)}
+/* mini visualisations inside the Vyhodnocení tiles: sparse line icons in Home's tile style */
+#flow .tile svg.mv{width:calc(var(--u)*.85);max-width:100%;height:auto;flex:none}
+#flow .tile svg.mv.g{width:calc(var(--u)*.5)}
+#flow .tile svg.mv.f{width:calc(var(--u)*.6)}
+#flow .tile .dr{stroke-dasharray:1 1;stroke-dashoffset:0;transition:stroke-dashoffset .8s ease .35s}
+#flow .tile .gg{transition:stroke-dasharray .9s ease .35s}
+#flow .tile .bb{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.9,.25,1.2) calc(var(--k)*50ms + 350ms)}
+#flow .tile.out .dr{stroke-dashoffset:1}
+#flow .tile.out .gg{stroke-dasharray:0 100}
+#flow .tile.out .bb{transform:scaleY(.2)}
+/* final scene: one check icon and three words, as in Home (#matice .done) */
+#flow .done{width:calc(var(--u)*3.4);max-width:100%;height:calc(var(--u)*3);margin-inline:auto;display:grid;place-items:center;align-content:center;gap:18px;text-align:center}
+#flow .done .ring{width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);border-radius:50%;background:var(--neon);display:grid;place-items:center;box-shadow:0 0 60px -10px var(--neon);transition:transform .6s cubic-bezier(.2,.9,.25,1.2)}
+#flow .done .ring svg{width:55%;height:55%}
+#flow .done .ring path{stroke-dasharray:60;stroke-dashoffset:0;transition:stroke-dashoffset .6s ease .2s}
+#flow .done.out .ring{transform:scale(.6)}
+#flow .done.out .ring path{stroke-dashoffset:60}
+#flow .done p{margin:0;font-weight:500;font-size:clamp(15px,calc(var(--u)*.19),21px);letter-spacing:-.01em;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
+#flow .done p span{display:inline-flex;align-items:center;gap:14px;transition:opacity .4s ease calc(var(--k)*140ms + 300ms),transform .5s ease calc(var(--k)*140ms + 300ms)}
+#flow .done p span+span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--neon)}
+#flow .done.out p span{opacity:0;transform:translateY(8px)}
+#flow .st-top,#flow .sc-cap,#flow .sc-ttl,#flow .lbl,#flow .note{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;padding:0;border:0}
+#flow .ends{display:none}
+#flow .nav,#flow .bar{display:none}
+#flow .vh-tr{display:block}
+#flow.live .nav{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:space-between;padding-inline:16px}
+#flow.live .bar{display:block;height:2px;background:#232a27;margin-inline:16px;border-radius:2px;overflow:hidden}
+#flow .bar span{display:block;height:100%;width:0;background:var(--neon)}
+#flow.live .viewport{position:relative;overflow:hidden;height:var(--vh);padding:0}
+#flow.live .track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:56px;transition:transform .8s cubic-bezier(.65,0,.25,1);will-change:transform}
+#flow.live .scene{border:0;padding:0;flex:none;width:var(--sw,640px);opacity:0;transition:opacity .45s}
+#flow.live .scene[data-cur]{opacity:1}
+#flow.live .snip{animation:flow 3.2s linear infinite;animation-delay:var(--d);left:0;transform:translate(-100%,-50%)}
+@keyframes flow{from{transform:translate(-100%,-50%)}to{transform:translate(var(--pw,640px),-50%)}}
+/* the JSON pipe is only drawn in its own scene (no snippets at the edge of neighbours) */
+#flow.live .scene:not([data-cur]) .pipe{visibility:hidden;transition:visibility 0s 1.25s}
+#flow .steps{display:flex;flex-wrap:wrap;gap:6px}
+#flow .step{font:400 11.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:var(--ink-2);border:1px solid var(--outline);border-radius:999px;padding:9px 12px;min-height:40px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;text-align:left}
+#flow .step i{font-style:normal;color:var(--ink-3)}
+#flow .step[aria-current="step"]{background:var(--neon);border-color:var(--neon);color:#06291d}
+#flow .step[aria-current="step"] i{color:#06291d}
+#flow .play{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid #747c80;background:#24282b;color:var(--neon);font:600 14px var(--display);cursor:pointer;transition:border-color .2s}
+#flow .play:hover{border-color:var(--neon)}
+#flow .play svg{width:14px;height:14px}
+#flow .play .i-play{display:none}
+#flow .play[data-paused="true"] .i-play{display:block}
+#flow .play[data-paused="true"] .i-pause{display:none}
+#flow .step:focus-visible,#flow .play:focus-visible{outline:2px solid var(--neon);outline-offset:3px}
+#flow .tr{margin-top:16px;border:1px solid var(--line-2);border-radius:14px;padding:0;color:var(--ink-2);font-size:15px}
+#flow .tr summary{cursor:pointer;padding:14px 18px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);min-height:48px;display:flex;align-items:center}
+#flow .tr .tb{padding:0 18px 18px;display:grid;gap:10px}
+#flow .tr ol{margin:0;padding-left:22px;display:grid;gap:8px}
+#flow .tr p{margin:0}
+@media (max-width:640px){
+  #flow{--cols:4}
+  #flow .b-in,#flow .b-out,#flow .b-ev{--rows:4}
+  #flow .bundle .tile{grid-area:var(--m,var(--a))}
+  #flow .row2{gap:10px}
+  #flow .step{font-size:11px;padding:8px 10px}
+  #flow .scene{padding:14px}
+  #flow .pipe{height:170px}
+  #flow .flow{left:36%;right:36%}
+  #flow .chipj,#flow .nodej{max-width:34%;padding:10px 11px;border-radius:12px}
+  #flow .chipj b{font-size:13px}
+  #flow .nodej b{font-size:12px}
+  #flow:not(.live) .snip:nth-child(even){display:none}
+}
+/* reduced motion: no motion by default; once the visitor presses Play (.played) the animation runs */
+@media (prefers-reduced-motion:reduce){#flow:not(.played) .tile,#flow:not(.played) .chipj,#flow:not(.played) .nodej,#flow:not(.played) .done *,#flow:not(.played) .track{transition:none!important}}
+
+/* ===== page-specific additions (file 20, Identyc) ===== */
+.hg{grid-template-columns:minmax(0,1fr)}
+.hero-copy h1{max-width:22ch}
+.cta-w{display:grid;gap:14px;justify-items:start}
+.cta-w .reply{margin-top:0}
+
+.pm::before{content:"+"}
+details[open] .pm::before{content:"\2212"}
+.pm{font-size:22px;color:var(--neon);line-height:1}
+.il{white-space:nowrap}
+/* image 1: ID card with highlighted fields */
+.dash2{background:radial-gradient(120% 90% at 85% 0%,#06fdaf14,transparent 60%),#0f1412;border:1px solid var(--line-2);border-radius:22px;padding:clamp(16px,2.4vw,26px);display:grid;gap:18px;min-width:0}
+.idc{position:relative;display:grid;grid-template-columns:minmax(0,.34fr) minmax(0,1fr);gap:14px;border:1px solid #5a6661;border-radius:14px;background:#141917;padding:14px;overflow:hidden}
+.idc .scanl{position:absolute;left:0;right:0;top:46%;height:2px;background:linear-gradient(90deg,transparent,var(--neon),transparent);opacity:.55}
+.idc .pic{border-radius:8px;background:#2a3430;display:grid;place-items:end center;overflow:hidden;min-height:110px}
+.idc .pic svg{width:70%;height:auto;color:#4a5651}
+.idc .flds{display:grid;gap:8px;min-width:0}
+.idc .f{border:1px dashed #06fdaf99;border-radius:8px;background:#06fdaf0d;padding:6px 10px;display:grid;gap:1px;min-width:0}
+.idc .f small{font:400 11px/1.2 var(--mono);color:var(--ink-3)}
+.idc .f b{font:500 14px/1.3 var(--mono);color:var(--ink);letter-spacing:.04em}
+/* image 2: selfie ring, liveness cues, match */
+.selfie{display:grid;gap:18px;justify-items:center}
+.selfie .row{display:flex;flex-wrap:wrap;gap:18px 22px;align-items:center;justify-content:center}
+.ring2{width:128px;height:128px;border-radius:50%;border:2px dashed var(--neon);display:grid;place-items:end center;overflow:hidden;background:#101513;position:relative;flex:none}
+.ring2 svg{width:62%;height:auto;color:#4a5651}
+.cues{display:grid;gap:8px;justify-items:start}
+.cue{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-2);border-radius:999px;background:#141917;padding:5px 12px;font-size:13px;color:var(--ink-2);line-height:1.3}
+.cue svg{width:20px;height:12px;flex:none;color:var(--neon)}
+.match{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;color:var(--ink-2)}
+.match .th{width:40px;height:48px;border-radius:8px;background:#2a3430;display:grid;place-items:end center;overflow:hidden}
+.match .th svg{width:70%;height:auto;color:#4a5651}
+.ok{display:inline-flex;gap:6px;align-items:center;border-radius:999px;background:var(--neon);color:var(--neon-ink);font:600 13px var(--display);padding:6px 14px}
+/* image 3: results */
+.res{display:flex;flex-wrap:wrap;gap:10px}
+.rc{display:inline-flex;align-items:center;gap:8px;border:1px solid #5a6661;border-radius:999px;padding:8px 16px;font-size:15px;color:var(--ink);background:#141917}
+.rc i{font-style:normal;color:var(--neon);font-weight:600}
+.rc.fl{background:var(--key);border-color:var(--key);color:#1a0a05;font-weight:600}
+.rc.fl i{color:#1a0a05}
+/* process steps (5) */
+.steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps5 li{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;align-content:start}
+.steps5 .who{justify-self:start;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 10px;border:1px solid var(--line-2);color:var(--ink-2)}
+.steps5 .who.g{background:var(--mint);border-color:var(--mint);color:var(--mint-ink)}
+.steps5 h3{font-size:18px}
+.steps5 p{color:var(--ink-2);font-size:15.5px;line-height:1.5}
+/* phone mock additions */
+.phone-w .after-strip{max-width:60ch;color:var(--ink-2);font-size:15.5px;margin:0}
+.ph .lg.amb{border-color:var(--line-2);color:var(--ink-2);background:var(--surface-2)}
+.phone .dcard{flex:1;border:1px dashed var(--line-2);border-radius:12px;position:relative;margin:4px 0 8px;display:grid;place-items:center}
+.phone .dcard i{position:absolute;width:16px;height:16px;border:2px solid var(--neon)}
+.phone .dcard i:nth-child(1){left:8px;top:8px;border-right:0;border-bottom:0}.phone .dcard i:nth-child(2){right:8px;top:8px;border-left:0;border-bottom:0}.phone .dcard i:nth-child(3){left:8px;bottom:8px;border-right:0;border-top:0}.phone .dcard i:nth-child(4){right:8px;bottom:8px;border-left:0;border-top:0}
+.phone .rg{width:96px;height:96px;border-radius:50%;border:2px dashed var(--neon);display:grid;place-items:end center;overflow:hidden;margin:6px auto 2px}
+.phone .rg svg{width:62%;height:auto;color:#4a5651}
+.phone .cue{align-self:center}
+.phone .proc{display:grid;gap:9px;margin-top:10px}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch}
+.pc{display:grid;gap:14px;align-content:start}
+.band .box .act .btn{white-space:normal;text-align:center}
+.band .box{grid-template-columns:minmax(0,1.4fr) auto}
+.logo-ph{font:400 12px var(--mono);color:var(--ink-2)}
+
+@media (max-width:1100px){.steps5{grid-template-columns:repeat(3,minmax(0,1fr))}.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:959px){.steps5{grid-template-columns:minmax(0,1fr)}.cards4{grid-template-columns:minmax(0,1fr)}.hero-copy h1{max-width:none}}
+@media (max-width:480px){.idc{grid-template-columns:minmax(0,.3fr) minmax(0,1fr);padding:10px;gap:10px}.idc .f b{font-size:12.5px}.idc .pic{min-height:96px}}
+
+/* ===== animation overrides: Identyc scenes per the client's brief (170:7004) ===== */
+#flow{--vh:calc(var(--sw,640px)/2 + 10px)}
+@media (max-width:640px){#flow{--vh:520px}}
+@media (max-width:560px){#flow{--vh:450px}}
+@media (max-width:500px){#flow{--vh:395px}}
+@media (max-width:460px){#flow{--vh:360px}}
+@media (max-width:420px){#flow{--vh:325px}}
+@media (max-width:390px){#flow{--vh:300px}}
+@media (max-width:360px){#flow{--vh:275px}}
+@media (max-width:340px){#flow{--vh:255px}}
+#flow .b-in,#flow .b-out,#flow .b-ev{--rows:3}
+@media (max-width:640px){#flow .b-in,#flow .b-out,#flow .b-ev{--rows:4}}
+#flow .bundle .tile{justify-content:flex-end}
+#flow .bundle .tile b{font-size:clamp(12px,calc(var(--u)*.17),20px)}
+/* scene 4: no receiving node (brief): the chip "1 API" sits in the middle, JSON snippets stream through it */
+#flow .flow{left:0;right:0}
+#flow .pipe{justify-content:center}
+#flow.live .snip{animation-duration:6s}
+#flow .chipj{padding:16px 30px}
+#flow .chipj b{font-size:clamp(20px,2.2vw,28px)}
+@media (max-width:640px){#flow .flow{left:0;right:0}#flow .chipj{padding:12px 20px}#flow .chipj b{font-size:18px}}
+
+@media (min-width:1101px){#jak-to-funguje .steps5{grid-template-columns:repeat(3,minmax(0,1fr))}#cesta-zadatele .steps5{grid-template-columns:repeat(4,minmax(0,1fr))}#cesta-zadatele .arrow{margin-top:24px}}
+#cesta-zadatele .arrow{margin-top:24px}
+@media (min-width:960px){.cards3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.band .box{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="signature">
+<!-- shell:header:start (generated by build-shell.py, do not edit by hand) -->
+<a class="gv-skip" href="#main">Přeskočit na obsah</a>
+<div class="ccd2-bar" id="gv-ccd2" role="region" aria-label="Upozornění CCD2"><div class="gv-c"><span>Týká se vás CCD2?</span><a href="blog-ccd2.html">Jak se připravit →</a><button type="button" aria-label="Zavřít lištu" id="gv-ccd2-x">×</button></div></div>
+<header id="site-header">
+<input type="checkbox" id="gv-nav-toggle" class="gv-toggle" aria-label="Otevřít menu">
+<div class="gv-c gv-head">
+<a class="gv-logo" href="index.html" aria-label="Goodveri, domů"><i></i>goodveri</a>
+<nav class="gv-nav" aria-label="Hlavní navigace">
+<div class="gv-dd"><button class="gv-dd-btn" type="button" id="gv-dd-btn" aria-expanded="false" aria-controls="gv-dd-menu" data-active>Řešení</button>
+<ul class="gv-dd-menu" id="gv-dd-menu"><li><a href="identyc.html">Ověření identity</a></li><li><a href="finspector.html">Ověření úvěruschopnosti</a></li><li><a href="signature.html" aria-current="page">Podpis smlouvy</a></li></ul></div>
+<a href="pripadove-studie.html">Případové studie</a><a href="blog.html">Blog</a><a href="o-nas.html">O nás</a><a href="kontakt.html">Kontakt</a>
+</nav>
+<a class="gv-btn gv-pri gv-cta" href="kontakt.html?zdroj=signature">Domluvit demo</a>
+<label class="gv-menu-label" for="gv-nav-toggle">Menu</label>
+<button class="gv-menu-btn" id="gv-menu" type="button" aria-expanded="false" aria-controls="gv-mob">Menu</button>
+</div>
+<nav class="gv-mob" id="gv-mob" aria-label="Mobilní navigace">
+<div class="gv-lbl">Řešení</div><div class="gv-sub"><a href="identyc.html">Ověření identity</a><a href="finspector.html">Ověření úvěruschopnosti</a><a href="signature.html" aria-current="page">Podpis smlouvy</a></div>
+<a href="pripadove-studie.html">Případové studie</a><a href="blog.html">Blog</a><a href="o-nas.html">O nás</a><a href="kontakt.html">Kontakt</a>
+<a class="gv-btn gv-pri gv-cta" href="kontakt.html?zdroj=signature">Domluvit demo</a>
+</nav>
+</header>
+<!-- shell:header:end -->
+
+<main id="main">
+  <section class="hero">
+    <div class="c">
+      <nav class="crumb" aria-label="Drobečková navigace"><ol><li><a href="index.html">Domů</a></li><li aria-current="page">Podpis smlouvy</li></ol></nav>
+      <div class="hg">
+        <div class="hero-copy">
+          <p class="badge long">Signature · podpis smlouvy</p> <span class="tbd">DRAFT</span>
+          <h1>Podpis smlouvy na konci digitální žádosti</h1>
+          <p class="lead">Žadatel smlouvu podepíše na konci své cesty, po rozhodnutí ve vašem systému. Variantu podpisu určuje typ vaší smlouvy.</p>
+          <div class="cta-w"><div class="ctas"><a data-cta class="btn pri" href="kontakt.html?zdroj=signature">Domluvit demo</a></div><p class="reply">Ozveme se a projdeme váš proces.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="co-je" aria-labelledby="co-je-h">
+    <div class="c">
+      <div class="head sec-head" style="max-width:none">
+        <h2 id="co-je-h">Co je Signature</h2>
+        <p class="lead answer-p">Signature je modul Goodveri pro podpis smlouvy na konci cesty žadatele. Podle typu vaší smlouvy jde o potvrzení smlouvy pomocí SMS, nebo o kvalifikovaný elektronický podpis.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="jak-to-funguje" aria-labelledby="jak-h">
+    <div class="c">
+      <div class="head sec-head"><h2 id="jak-h">Jak to funguje</h2></div>
+      <ol class="steps5">
+        <li><span class="who">Vy</span><h3>1. Typ smlouvy</h3><p>Variantu podpisu určuje typ smlouvy, kterou se žadatelem uzavíráte.</p></li>
+        <li><span class="who">Váš systém</span><h3>2. Rozhodnutí</h3><p>O žádosti rozhoduje váš rozhodovací systém podle vašich pravidel.</p></li>
+        <li><span class="who">Žadatel</span><h3>3. Podpis smlouvy</h3><p>Na konci cesty žadatel smlouvu podepíše zvolenou variantou.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="varianty" aria-labelledby="var-h">
+    <div class="c">
+      <div class="head sec-head"><h2 id="var-h">Dvě varianty podpisu smlouvy</h2></div>
+      <div class="cards3">
+        <article class="card3"><h3>Potvrzení smlouvy pomocí SMS</h3><p>Jednodušší varianta: žadatel smlouvu potvrdí kódem z SMS, potvrzení doplní časové razítko.</p></article>
+        <article class="card3"><h3>Kvalifikovaný elektronický podpis</h3><p>Druhá z obou variant. Volí se podle typu vaší smlouvy.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cesta-zadatele" aria-labelledby="cesta-h">
+    <div class="c">
+      <div class="head sec-head"><h2 id="cesta-h">Kde je podpis v cestě žadatele</h2></div>
+      <ol class="steps5">
+        <li><span class="who g">Goodveri</span><h3>1. Ověření identity</h3><p>Doklad, live selfie a kontrola živosti.</p></li>
+        <li><span class="who g">Goodveri</span><h3>2. Ověření úvěruschopnosti</h3><p>Příjmy a výdaje z open bankingu nebo z PDF výpisů.</p></li>
+        <li><span class="who">Váš systém</span><h3>3. Rozhodnutí</h3><p>Dostane data a rozhodne podle vašich pravidel.</p></li>
+        <li aria-current="step"><span class="who g">Goodveri</span><h3>4. Podpis smlouvy</h3><p>Žadatel smlouvu podepíše.</p></li>
+      </ol>
+      <a class="arrow" href="index.html#jak-to-funguje">Celý proces</a>
+    </div>
+  </section>
+
+  <section class="sec" id="moduly" aria-labelledby="mod-h">
+    <div class="c">
+      <div class="head sec-head"><h2 id="mod-h">Zefektivněte celý onboarding</h2><p class="lead">Podpis smlouvy navazuje na ověření identity a úvěruschopnosti.</p></div>
+      <div class="cards3">
+        <article class="card3"><h3>Ověření identity (Identyc)</h3><p>Zjistěte, kdo o produkt skutečně žádá.</p><a class="arrow" href="identyc.html">Jak funguje ověření identity</a></article>
+        <article class="card3"><h3>Ověření úvěruschopnosti (Finspector)</h3><p>Příjmy, výdaje a rizikové signály žadatele jako data pro váš systém.</p><a class="arrow" href="finspector.html">Jak funguje ověření úvěruschopnosti</a></article>
+      </div>
+      <p style="margin-top:32px"><a class="arrow" href="index.html">Prozkoumat celé řešení</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="demo" aria-labelledby="demo-h">
+    <div class="c"><div class="box">
+      <div><h2 id="demo-h">Projdeme, jak podpis smlouvy zapadne do vašeho procesu.</h2></div>
+      <div class="act"><a data-cta class="btn dark" href="kontakt.html?zdroj=signature">Domluvit demo</a></div>
+    </div></div>
+  </section>
+</main>
+
+<!-- shell:footer:start (generated by build-shell.py, do not edit by hand) -->
+<footer id="site-footer">
+<div class="gv-c gv-foot">
+<div class="gv-foot-top">
+<div class="gv-foot-brand"><a class="gv-logo" href="index.html" aria-label="Goodveri, domů"><i></i>goodveri</a><p>Goodveri je plně digitální onboarding zákazníků pro regulované firmy: ověří identitu i úvěruschopnost žadatele. Běží přímo ve vašem webovém formuláři a všechna data vrací přes jedno API.</p></div>
+<nav aria-label="Řešení v patičce"><p class="gv-foot-t">Řešení</p><ul><li><a href="identyc.html">Ověření identity</a></li><li><a href="finspector.html">Ověření úvěruschopnosti</a></li><li><a href="signature.html" aria-current="page">Podpis smlouvy</a></li></ul></nav>
+<nav aria-label="Společnost v patičce"><p class="gv-foot-t">Společnost</p><ul><li><a href="pripadove-studie.html">Případové studie</a></li><li><a href="blog.html">Blog</a></li><li><a href="o-nas.html">O nás</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav>
+<nav aria-label="Právní informace v patičce"><p class="gv-foot-t">Právní informace</p><ul><li><a href="ochrana-osobnich-udaju.html">Ochrana osobních údajů</a></li></ul></nav>
+</div>
+<div class="gv-foot-bot">
+<span class="gv-comp">V souladu s CCD2, EUDI, DORA a NIS2</span>
+<div class="gv-lang"><a href="index.html" aria-current="true" lang="cs" aria-label="Česky">CZ</a><a role="link" aria-disabled="true" lang="en" aria-label="English (Anglická verze se připravuje)" title="Anglická verze se připravuje">EN</a></div>
+<span class="gv-copy">© 2026 Goodveri. Všechna práva vyhrazena.<br>Goodveri spadá pod společnost SokordiaTech s.r.o., IČO 09264515, Antonínská 564/18, 602 00 Brno<br><a href="mailto:hello@goodveri.com">hello@goodveri.com</a></span>
+</div>
+</div>
+</footer>
+<!-- shell:footer:end -->
+<script src="assets/site.js"></script>
+</body>
+</html>
