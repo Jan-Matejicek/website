@@ -225,10 +225,10 @@ body {
   height: 28px;
   border-radius: 50%;
   border: 1px solid var(--line-2);
-  display: grid;
-  place-items: center;
-  color: var(--ink-2);
-  font-size: 16px;
+  /* plus drawn from two bars, so it sits exactly in the centre whatever the font */
+  background:
+    linear-gradient(var(--ink-2) 0 0) center / 10px 2px no-repeat,
+    linear-gradient(var(--ink-2) 0 0) center / 2px 10px no-repeat;
   transition: transform 0.25s;
 }
 details[open] .pm {
