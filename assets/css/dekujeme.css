@@ -1,0 +1,29 @@
+[hidden] {
+  display: none !important;
+}
+.thx {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  max-width: 760px;
+}
+.thx .src-line {
+  font-size: 13.5px;
+  color: var(--ink-3);
+  font-family: var(--mono);
+  margin: 0;
+}
+.thx .card {
+  max-width: 680px;
+  width: 100%;
+}
+.thx-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .thx-links .btn {
+    width: 100%;
+  }
+}

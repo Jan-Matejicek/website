@@ -1,0 +1,53 @@
+# Goodveri
+
+> Goodveri je plně digitální onboarding zákazníků pro regulované firmy. V jednom procesu prověří žadatele podle KYC/AML, ověří jeho úvěruschopnost a podle potřeby přidá ověření identity a elektronický podpis smlouvy. Vše běží ve vašem webovém formuláři a data vrací přes jedno API.
+
+## Moduly
+
+- [Finspector](https://goodveri.com/cs/reseni/overeni-uveruschopnosti/): Finspector je modul Goodveri pro KYC/AML a automatizované ověření úvěruschopnosti žadatele.
+- [Identyc](https://goodveri.com/cs/reseni/overeni-identity/): Identyc je doplňkový modul Goodveri pro biometrické ověření identity zákazníka online: live selfie, kontrola živosti z mikrovýrazů a mikropohybů a porovnání podoby s dokladem.
+- [Signature](https://goodveri.com/cs/reseni/podpis-smlouvy/): Signature je modul Goodveri pro podpis smlouvy online na konci cesty žadatele.
+
+## Stránky
+
+- [Plně digitální onboarding: KYC/AML a úvěruschopnost](https://goodveri.com/cs/): Plně digitální onboarding pro každého žadatele: KYC/AML a ověření úvěruschopnosti v jednom procesu a jednom API. Identitu a podpis přidáte podle potřeby.
+- [KYC/AML a ověření úvěruschopnosti online](https://goodveri.com/cs/reseni/overeni-uveruschopnosti/): KYC/AML a ověření úvěruschopnosti z open bankingu i PDF výpisů. Ověří majitele účtu platbou 0,01 Kč a příjmy, výdaje i rizika předá vašemu systému.
+- [Biometrické ověření identity online: selfie a živost](https://goodveri.com/cs/reseni/overeni-identity/): Ověření identity online: selfie, kontrola živosti a porovnání s dokladem přímo ve vaší žádosti. Doplněk plně digitálního onboardingu, připravený na EUDI.
+- [Elektronický podpis smlouvy v žádosti](https://goodveri.com/cs/reseni/podpis-smlouvy/): Elektronický podpis smlouvy přímo ve vaší žádosti: potvrzení smlouvy pomocí SMS, nebo kvalifikovaný elektronický podpis podle typu smlouvy.
+- [Případové studie digitálního onboardingu](https://goodveri.com/cs/pripadove-studie/): Pro banky a nebankovní poskytovatele: jak instituce s Goodveri digitalizovaly onboarding, posuzují žadatele online a jaké výsledky jim to přineslo.
+- [Bencont: od nuly na 300 žádostí denně](https://goodveri.com/cs/pripadove-studie/bencont/): Pro poskytovatele spotřebitelských úvěrů: jak Bencont na Slovensku vyřizuje zhruba 300 žádostí denně se třemi operátory díky open bankingu a PDF výpisům.
+- [Comfort Money Group: předběžné posouzení za 15 sekund](https://goodveri.com/cs/pripadove-studie/comfort-money-group/): Pro poskytovatele úvěrů zajištěných nemovitostí: jak CMG zkrátilo schvalování z hodin na minuty a předběžně posuzuje žádosti za 15 sekund.
+- [Trinity Bank: 100 % žadatelů posouzeno digitálně](https://goodveri.com/cs/pripadove-studie/trinity-bank/): Pro banky: jak Trinity Bank posuzuje bonitu žadatelů o spotřebitelský úvěr plně digitálně, s Finspectorem napojeným přímo na core banking.
+- [Zaplo: o 30 % vyšší průchodnost žádostí o úvěr](https://goodveri.com/cs/pripadove-studie/zaplo/): Pro nebankovní poskytovatele úvěrů: jak Zaplo s jedním API pro open banking a PDF výpisy zvýšilo průchodnost žádostí o 30 % a snížilo počet dodavatelů.
+- [O společnosti Goodveri: digitální onboarding zákazníků](https://goodveri.com/cs/o-nas/): Goodveri je plně digitální onboarding pro regulované firmy: KYC/AML a ověření úvěruschopnosti v jednom procesu. Infrastruktura pro finanční instituce 3.0.
+- [Blog: digitální onboarding, regulace a data](https://goodveri.com/cs/blog/): Novinky a praktické články o digitálním onboardingu, regulaci a práci s daty pro banky, nebankovní poskytovatele a další regulované firmy.
+- [CCD2 a posouzení úvěruschopnosti pro BNPL a nebankovní úvěry](https://goodveri.com/cs/blog/ccd2-pozadavky-na-overeni-uveruschopnosti/): CCD2 mění posouzení úvěruschopnosti u BNPL i nebankovních úvěrů. Co přibývá v žádosti, jak ověřit příjmy a výdaje a jak přitom neztratit dobré žadatele.
+- [Domluvit demo: ověření identity a úvěruschopnosti](https://goodveri.com/cs/kontakt/): Pro banky, nebankovní poskytovatele a další instituce: domluvte si demo Goodveri. Ukážeme, jak u vás zrychlit schválení žádostí a ubrat týmu ruční práci.
+- [Ochrana osobních údajů](https://goodveri.com/cs/ochrana-osobnich-udaju/): Pro návštěvníky webu a zájemce o demo: jak Goodveri zpracovává vaše osobní údaje, k jakému účelu, jak dlouho je uchovává a jaká práva vám k nim náleží.
+
+## English
+
+Goodveri is fully digital customer onboarding for regulated companies. In a single process it runs KYC/AML checks on the applicant, assesses their creditworthiness and, where needed, adds identity verification and electronic contract signing. Everything runs in your web form and the data comes back through one API.
+
+### Modules
+
+- [Finspector](https://goodveri.com/en/solutions/creditworthiness-assessment/): Finspector is the Goodveri module for KYC/AML and automated assessment of an applicant's creditworthiness.
+- [Identyc](https://goodveri.com/en/solutions/identity-verification/): Identyc is the Goodveri add-on module for biometric verification of a customer's identity online: a live selfie, a liveness check based on micro-expressions and micro-movements, and a face match against the document.
+- [Signature](https://goodveri.com/en/solutions/contract-signing/): Signature is the Goodveri module for signing contracts online at the end of the applicant journey.
+
+### Pages
+
+- [Fully digital onboarding: KYC/AML and credit checks](https://goodveri.com/en/): Fully digital onboarding for every applicant: KYC/AML and creditworthiness assessment in one process and one API. Add identity checks and signing.
+- [Online creditworthiness assessment and KYC/AML](https://goodveri.com/en/solutions/creditworthiness-assessment/): KYC/AML and creditworthiness assessment from open banking and PDF statements. Verifies the account owner and sends income, expenses and risks to you.
+- [Biometric identity verification online](https://goodveri.com/en/solutions/identity-verification/): Online identity verification: selfie, liveness check and document match right in your application form. An EUDI-ready add-on to fully digital onboarding.
+- [Electronic contract signing in your application](https://goodveri.com/en/solutions/contract-signing/): Electronic contract signing right in your application form: contract confirmation by SMS or a qualified electronic signature, depending on contract type.
+- [Digital onboarding case studies](https://goodveri.com/en/case-studies/): For banks and non-bank lenders: how institutions digitalised onboarding with Goodveri, how they assess applicants online and what results it brought them.
+- [Bencont: from zero to 300 applications a day](https://goodveri.com/en/case-studies/bencont/): For consumer lenders: how Bencont in Slovakia handles around 300 applications a day with three operators, thanks to open banking and PDF statements.
+- [Comfort Money Group: pre-assessment in 15 seconds](https://goodveri.com/en/case-studies/comfort-money-group/): For providers of loans secured by property: how CMG cut approval from hours to minutes and pre-assesses applications in just 15 seconds.
+- [Trinity Bank: 100% of applicants assessed digitally](https://goodveri.com/en/case-studies/trinity-bank/): For banks: how Trinity Bank assesses the creditworthiness of consumer loan applicants fully digitally, with Finspector connected to core banking.
+- [Zaplo: 30% higher loan application throughput](https://goodveri.com/en/case-studies/zaplo/): For non-bank lenders: how Zaplo used one API for open banking and PDF statements to raise application throughput by 30% and cut the number of suppliers.
+- [About Goodveri: digital customer onboarding](https://goodveri.com/en/about/): Goodveri is fully digital onboarding for regulated companies: KYC/AML and creditworthiness in one process. Infrastructure for financial institutions 3.0.
+- [Blog: digital onboarding, regulation and data](https://goodveri.com/en/blog/): News and practical articles on digital onboarding, regulation and working with data for banks, non-bank lenders and other regulated companies.
+- [CCD2 creditworthiness assessment for BNPL and non-bank loans](https://goodveri.com/en/blog/ccd2-creditworthiness-assessment-requirements/): CCD2 changes creditworthiness assessment for BNPL and non-bank loans. What is new, how to verify income and expenses and how to keep good applicants.
+- [Book a demo: identity and creditworthiness checks](https://goodveri.com/en/contact/): For banks, non-bank lenders and other institutions: book a Goodveri demo. We will show you how to speed up approvals and take manual work off your team.
+- [Privacy policy](https://goodveri.com/en/privacy-policy/): For website visitors and anyone interested in a demo: how Goodveri processes your personal data, for what purpose, how long we keep it and your rights.

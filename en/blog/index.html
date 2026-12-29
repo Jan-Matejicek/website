@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" class="subpage">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Blog: digital onboarding, regulation and data | Goodveri</title>
+    <meta
+      name="description"
+      content="News and practical articles on digital onboarding, regulation and working with data for banks, non-bank lenders and other regulated companies."
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://goodveri.com/en/blog/" />
+    <link rel="alternate" hreflang="cs" href="https://goodveri.com/cs/blog/" />
+    <link rel="alternate" hreflang="en" href="https://goodveri.com/en/blog/" />
+    <link rel="alternate" hreflang="x-default" href="https://goodveri.com/cs/blog/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Goodveri" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale:alternate" content="cs_CZ" />
+    <meta property="og:title" content="Blog: digital onboarding, regulation and data" />
+    <meta
+      property="og:description"
+      content="News and practical articles on digital onboarding, regulation and working with data for banks, non-bank lenders and other regulated companies."
+    />
+    <meta property="og:url" content="https://goodveri.com/en/blog/" />
+    <meta property="og:image" content="https://goodveri.com/assets/img/og/og-blog-ccd2-en.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="CCD2 and creditworthiness assessment for BNPL and non-bank loans" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="theme-color" content="#0c0f0e" />
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="../../assets/img/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap"
+    />
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <link rel="stylesheet" href="../../assets/css/blog.css" />
+
+    <script src="../../assets/js/main.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://goodveri.com/#organization",
+            "name": "Goodveri",
+            "legalName": "SokordiaTech s.r.o.",
+            "url": "https://goodveri.com/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://goodveri.com/assets/img/logo-goodveri.png",
+              "width": 1101,
+              "height": 171
+            },
+            "description": "Goodveri is fully digital customer onboarding for regulated companies. In a single process it runs KYC/AML checks on the applicant, assesses their creditworthiness and, where needed, adds identity verification and electronic contract signing. Everything runs in your web form and the data comes back through one API.",
+            "email": "hello@goodveri.com",
+            "identifier": "09264515",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Antonínská 564/18",
+              "addressLocality": "Brno",
+              "postalCode": "602 00",
+              "addressCountry": "CZ"
+            },
+            "areaServed": ["CZ", "SK", "MT", "HU", "RO"],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "sales",
+              "email": "hello@goodveri.com",
+              "areaServed": ["CZ", "SK", "MT", "HU", "RO"],
+              "availableLanguage": ["cs", "en"]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://goodveri.com/#website",
+            "name": "Goodveri",
+            "url": "https://goodveri.com/",
+            "inLanguage": ["cs", "en"],
+            "publisher": {
+              "@id": "https://goodveri.com/#organization"
+            }
+          },
+          {
+            "@type": "CollectionPage",
+            "@id": "https://goodveri.com/en/blog/#webpage",
+            "url": "https://goodveri.com/en/blog/",
+            "name": "Blog: digital onboarding, regulation and data | Goodveri",
+            "description": "News and practical articles on digital onboarding, regulation and working with data for banks, non-bank lenders and other regulated companies.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://goodveri.com/#website"
+            },
+            "about": {
+              "@id": "https://goodveri.com/#organization"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://goodveri.com/assets/img/og/og-blog-ccd2-en.png"
+            },
+            "breadcrumb": {
+              "@id": "https://goodveri.com/en/blog/#breadcrumb"
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://goodveri.com/en/blog/#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Home",
+                "item": "https://goodveri.com/en/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://goodveri.com/en/blog/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="gv-skip" href="#main">Skip to content</a>
+    <div class="ccd2-bar" id="gv-ccd2" role="region" aria-label="CCD2 notice">
+      <div class="gv-c">
+        <span>Does CCD2 apply to you?</span><a href="../blog/ccd2-creditworthiness-assessment-requirements/">How to prepare →</a
+        ><button type="button" aria-label="Close bar" id="gv-ccd2-x">×</button>
+      </div>
+    </div>
+    <header id="site-header">
+      <input type="checkbox" id="gv-nav-toggle" class="gv-toggle" aria-label="Open menu" />
+      <div class="gv-c gv-head">
+        <a class="gv-logo" href="../"><img src="../../assets/img/logo.svg" width="142" height="22" alt="Goodveri" /></a>
+        <nav class="gv-nav" aria-label="Main navigation">
+          <div class="gv-dd">
+            <button class="gv-dd-btn" type="button" id="gv-dd-btn" aria-expanded="false" aria-controls="gv-dd-menu">Solutions</button>
+            <ul class="gv-dd-menu" id="gv-dd-menu">
+              <li><a href="../solutions/creditworthiness-assessment/">Creditworthiness assessment</a></li>
+              <li><a href="../solutions/identity-verification/">Identity verification</a></li>
+              <li><a href="../solutions/contract-signing/">Contract signing</a></li>
+            </ul>
+          </div>
+          <a href="../case-studies/">Case studies</a>
+          <a href="../blog/" aria-current="page">Blog</a>
+          <a href="../about/">About us</a>
+          <a href="../contact/">Contact</a>
+        </nav>
+        <div class="gv-actions">
+          <div class="gv-lang" role="group" aria-label="Language">
+            <a href="../../cs/blog/" hreflang="cs" lang="cs" data-lang="cs" aria-label="Česky">CZ</a
+            ><a href="../../en/blog/" hreflang="en" lang="en" data-lang="en" aria-label="English" aria-current="true">EN</a>
+          </div>
+          <a class="gv-btn gv-pri gv-cta" href="../contact/?zdroj=blog">Book a demo</a>
+        </div>
+        <label class="gv-menu-label" for="gv-nav-toggle">Menu</label>
+        <button
+          class="gv-menu-btn"
+          id="gv-menu"
+          type="button"
+          aria-expanded="false"
+          aria-controls="gv-mob"
+          data-label-open="Menu"
+          data-label-close="Close"
+        >
+          Menu
+        </button>
+      </div>
+      <nav class="gv-mob" id="gv-mob" aria-label="Mobile navigation">
+        <div class="gv-lbl">Solutions</div>
+        <div class="gv-sub">
+          <a href="../solutions/creditworthiness-assessment/">Creditworthiness assessment</a
+          ><a href="../solutions/identity-verification/">Identity verification</a
+          ><a href="../solutions/contract-signing/">Contract signing</a>
+        </div>
+        <a href="../case-studies/">Case studies</a>
+        <a href="../blog/" aria-current="page">Blog</a>
+        <a href="../about/">About us</a>
+        <a href="../contact/">Contact</a>
+        <a class="gv-btn gv-pri gv-cta" href="../contact/?zdroj=blog">Book a demo</a>
+        <div class="gv-lang" role="group" aria-label="Language">
+          <a href="../../cs/blog/" hreflang="cs" lang="cs" data-lang="cs" aria-label="Česky">CZ</a
+          ><a href="../../en/blog/" hreflang="en" lang="en" data-lang="en" aria-label="English" aria-current="true">EN</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="c">
+        <nav class="crumb crumb--top" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="../">Home</a></li>
+            <li aria-current="page">Blog</li>
+          </ol>
+        </nav>
+      </div>
+      <section class="hero flush-top">
+        <div class="c">
+          <div class="hero-copy">
+            <p class="badge">Blog</p>
+            <h1>Blog</h1>
+            <p class="lead">Practical perspectives on digital onboarding, regulation and data-driven decision-making.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="posts-h">
+        <div class="c">
+          <h2 id="posts-h" class="sr">Articles</h2>
+          <ul class="posts">
+            <li class="post">
+              <div class="ph-box cover" aria-hidden="true"></div>
+              <div class="pb">
+                <div class="meta"><b>CCD2</b><span>Jakub Rak</span></div>
+                <h3>The CCD2 directive now applies: how to verify income and expenses without losing good customers</h3>
+                <p>
+                  What CCD2 changes in creditworthiness assessment for BNPL and non-bank lenders: an extra step for applicants and extra
+                  work for the back office.
+                </p>
+                <a class="arrow" href="../blog/ccd2-creditworthiness-assessment-requirements/">Read the article</a>
+              </div>
+            </li>
+            <li class="post soon-card">
+              <div class="ph-box cover" aria-hidden="true"></div>
+              <div class="pb">
+                <div class="meta"><b>Article</b></div>
+                <h3>Next article coming soon</h3>
+              </div>
+            </li>
+            <li class="post soon-card">
+              <div class="ph-box cover" aria-hidden="true"></div>
+              <div class="pb">
+                <div class="meta"><b>Article</b></div>
+                <h3>Next article coming soon</h3>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="band cta-band" aria-labelledby="cta-h">
+        <div class="c">
+          <div class="box">
+            <div>
+              <h2 id="cta-h">Working on digital onboarding in your company?</h2>
+              <p>We'll walk through your process with you and show how to put Goodveri to work.</p>
+            </div>
+            <a class="btn dark" href="../contact/?zdroj=blog">Book a demo</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer id="site-footer">
+      <div class="gv-c gv-foot">
+        <div class="gv-foot-top">
+          <div class="gv-foot-brand">
+            <a class="gv-logo" href="../"><img src="../../assets/img/logo.svg" width="142" height="22" alt="Goodveri" loading="lazy" /></a>
+            <p>
+              Goodveri is fully digital customer onboarding for regulated companies: KYC/AML and creditworthiness assessment in a single
+              process, with identity verification and electronic contract signing. It runs directly in your web form and returns all data
+              through one API.
+            </p>
+          </div>
+          <nav aria-label="Solutions in the footer">
+            <p class="gv-foot-t">Solutions</p>
+            <ul>
+              <li><a href="../solutions/creditworthiness-assessment/">Creditworthiness assessment</a></li>
+              <li><a href="../solutions/identity-verification/">Identity verification</a></li>
+              <li><a href="../solutions/contract-signing/">Contract signing</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Company in the footer">
+            <p class="gv-foot-t">Company</p>
+            <ul>
+              <li><a href="../case-studies/">Case studies</a></li>
+              <li><a href="../blog/" aria-current="page">Blog</a></li>
+              <li><a href="../about/">About us</a></li>
+              <li><a href="../contact/">Contact</a></li>
+            </ul>
+          </nav>
+          <nav aria-label="Legal information in the footer">
+            <p class="gv-foot-t">Legal</p>
+            <ul>
+              <li><a href="../privacy-policy/">Privacy policy</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="gv-foot-bot">
+          <span class="gv-comp">Compliant with CCD2, EUDI, DORA and NIS2</span>
+          <div class="gv-lang" role="group" aria-label="Language">
+            <a href="../../cs/blog/" hreflang="cs" lang="cs" data-lang="cs" aria-label="Česky">CZ</a
+            ><a href="../../en/blog/" hreflang="en" lang="en" data-lang="en" aria-label="English" aria-current="true">EN</a>
+          </div>
+          <span class="gv-copy"
+            >© 2026 Goodveri. All rights reserved.<br />The Goodveri service is operated by SokordiaTech s.r.o., company ID 09264515,
+            Antonínská 564/18, 602 00 Brno, Czech Republic<br /><a href="mailto:hello@goodveri.com">hello@goodveri.com</a></span
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
